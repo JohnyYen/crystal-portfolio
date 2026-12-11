@@ -1,0 +1,23 @@
+{
+  "name": "crystal-portfolio",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Portfolio of Johny A. Pedraza Romero, built with Astro. The Final Fantasy-inspired UI is still in design; this repo currently holds the project setup and the GitHub archive integration.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^7.5.1",
+    "gsap": "^3.13.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@types/node": "^26.6.12",
+    "typescript": "^5.7.0"
+  }
+}

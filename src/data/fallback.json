@@ -1,0 +1,65 @@
+{
+  "note": "Local archive used only when the GitHub API is unreachable at build time. Real repositories from github.com/JohnyYen, no invented data.",
+  "projects": [
+    {
+      "name": "profilekit",
+      "description": "CLI to generate developer profiles and CVs from a single JSON.",
+      "url": "https://github.com/JohnyYen/profilekit",
+      "homepage": "",
+      "topics": ["cli", "cv", "developer-tools", "github-profile", "json-schema", "linkedin", "portfolio", "profile", "python", "readme-generator", "resume", "static-site"],
+      "language": "Python",
+      "stars": 0,
+      "pushedAt": null
+    },
+    {
+      "name": "my-portfolio-terminal",
+      "description": "Personal portfolio with a terminal aesthetic.",
+      "url": "https://github.com/JohnyYen/my-portfolio-terminal",
+      "homepage": "https://my-portfolio-terminal-nine.vercel.app",
+      "topics": [],
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": null
+    },
+    {
+      "name": "ikizen-page",
+      "description": "",
+      "url": "https://github.com/JohnyYen/ikizen-page",
+      "homepage": "https://ikizen-page.vercel.app",
+      "topics": [],
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": null
+    },
+    {
+      "name": "weighted-word-count",
+      "description": "Weighted word count for translation tools.",
+      "url": "https://github.com/JohnyYen/weighted-word-count",
+      "homepage": "",
+      "topics": ["cat-tools", "memoq", "micro-saas", "static-site", "trados", "translation", "translators", "word-count"],
+      "language": "JavaScript",
+      "stars": 0,
+      "pushedAt": null
+    },
+    {
+      "name": "hello-world-teacher-nextjs",
+      "description": "",
+      "url": "https://github.com/JohnyYen/hello-world-teacher-nextjs",
+      "homepage": "https://hello-world-teacher-nextjs.vercel.app",
+      "topics": [],
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": null
+    },
+    {
+      "name": "cardinal",
+      "description": "Software engineering profile for agents.",
+      "url": "https://github.com/JohnyYen/cardinal",
+      "homepage": "",
+      "topics": [],
+      "language": "TypeScript",
+      "stars": 0,
+      "pushedAt": null
+    }
+  ]
+}

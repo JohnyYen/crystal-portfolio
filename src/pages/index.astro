@@ -1,0 +1,39 @@
+---
+/**
+ * Placeholder page while the Final Fantasy-inspired UI is in design.
+ * Content only: the visual design arrives once a prototype direction is chosen.
+ */
+import { getProjectsFromEnv } from "../lib/github";
+
+// Build-time only: process.env is what hosts (Netlify, Vercel) inject.
+const archive = await getProjectsFromEnv(process.env);
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Johny A. Pedraza Romero</title>
+    <meta name="description" content="Portfolio of Johny A. Pedraza Romero, software developer." />
+  </head>
+  <body>
+    <main>
+      <h1>Johny A. Pedraza Romero</h1>
+      <p>Software developer. UI in design: waiting for a prototype direction.</p>
+
+      <h2>Project archive</h2>
+      <p>Source: {archive.source}{archive.note ? ` (${archive.note})` : ""}</p>
+      <ul>
+        {
+          archive.projects.map((project) => (
+            <li>
+              <a href={project.url}>{project.name}</a>
+              {project.description ? <span> — {project.description}</span> : null}
+            </li>
+          ))
+        }
+      </ul>
+    </main>
+  </body>
+</html>
