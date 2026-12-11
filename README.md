@@ -1,6 +1,7 @@
 # crystal-portfolio
 
-Portfolio of Johny A. Pedraza Romero ("Crystal Archive"), built with Astro.
+Portfolio of Johny A. Pedraza Romero ("Crystal Archive"), built with Astro
+and deployed on Vercel.
 
 The visual direction (Final Fantasy-inspired, original) is still in design:
 see `prototypes/`. This repository currently holds the project setup and the
@@ -31,7 +32,17 @@ Create a `.env` file at the project root (never commit it):
 | `GITHUB_TOPIC` | yes      | Only repositories carrying this GitHub topic are shown (`portfolio`).   |
 | `GITHUB_TOKEN` | no       | Fine-grained PAT with public-read access. Raises the API limit (60/h anonymous). |
 
-For deployments, set the same variables in the host's build environment.
+On Vercel, set the same variables under Project → Settings → Environment
+Variables (Production and Preview). `GITHUB_TOKEN` should be marked as a
+secret.
+
+## Deployment (Vercel)
+
+- Framework preset: Astro (auto-detected). Build `npm run build`, output `dist`.
+- `vercel.json` adds clean URLs and basic security/cache headers.
+- CLI: `vercel login` once, then `vercel` for a preview or
+  `vercel --prod` for production. Or connect the GitHub repo from the Vercel
+  dashboard for automatic deploys on every push to `main`.
 
 ## How the archive works
 
@@ -48,6 +59,7 @@ repository → About (gear) → Topics → `portfolio`.
 
 ```
 astro.config.mjs        static output
+vercel.json             Vercel headers / clean URLs
 src/
   pages/index.astro     placeholder page (UI pending)
   lib/github.ts         GitHub archive integration
