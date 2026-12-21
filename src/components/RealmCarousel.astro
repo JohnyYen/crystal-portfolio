@@ -1,0 +1,571 @@
+---
+import ChapterArt from "./ChapterArt.astro";
+import Icon from "./Icon.astro";
+import TerritorySig from "./TerritorySig.astro";
+import type { Chapter } from "../lib/chapters";
+import { pad2, realmPosition } from "../lib/chapters";
+
+interface Props {
+  chapters: Chapter[];
+}
+
+const { chapters } = Astro.props;
+const total = chapters.length;
+const active = chapters[0];
+const initialDot = "carousel-dot h-1.5 w-10 rounded-sm bg-dark-primary transition-all duration-300";
+const idleDot =
+  "carousel-dot h-1.5 w-4 rounded-sm bg-dark-outline-variant transition-all duration-300 hover:bg-dark-outline";
+---
+
+<div class="flex flex-wrap items-end justify-between gap-4 mb-gutter-lg">
+  <div>
+    <p class="mb-gutter-xs font-label text-label-sm uppercase tracking-widest text-dark-primary">
+      ◆ The Crystal Realm · Aether Shift
+    </p>
+    <h3 class="font-headline text-headline-md text-dark-on-surface">Selected Works &amp; Systems</h3>
+  </div>
+
+  <div class="flex items-center gap-4">
+    <span id="carousel-counter" class="font-label text-label-md tabular-nums text-dark-primary">
+      {`${pad2(1)} / ${pad2(total)}`}
+    </span>
+    <div class="flex items-center gap-2">
+      <button
+        id="carousel-prev"
+        type="button"
+        aria-label="Previous project chapter"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-dark-outline bg-dark-surface-container/80 text-dark-primary transition-colors duration-100 ease-cursor-snap hover:border-dark-primary hover:text-dark-secondary"
+      >
+        <Icon name="chevron-left" class="h-5 w-5" />
+      </button>
+      <button
+        id="carousel-next"
+        type="button"
+        aria-label="Next project chapter"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-dark-outline bg-dark-surface-container/80 text-dark-primary transition-colors duration-100 ease-cursor-snap hover:border-dark-primary hover:text-dark-secondary"
+      >
+        <Icon name="chevron-right" class="h-5 w-5" />
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Panoramic Crystal Realm Stage -->
+<div
+  id="carousel-track"
+  data-territory={active.territory}
+  data-motion-state="idle"
+  tabindex="0"
+  role="region"
+  aria-roledescription="carousel"
+  aria-label="Project chapters panoramic realm selector"
+  class="realm-stage relative h-[540px] w-full cursor-grab touch-pan-y select-none overflow-hidden rounded-sm focus:outline-none active:cursor-grabbing sm:h-[600px] lg:h-[680px]"
+>
+  <!-- Distant horizon: pure-CSS crystal landscape -->
+  <div aria-hidden="true" class="realm-bg-horizon pointer-events-none absolute inset-0">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_75%_60%_at_50%_38%,rgba(28,34,56,0.9),rgba(9,11,19,0.98)_72%)]"></div>
+    <div class="absolute inset-x-0 top-1/4 h-px bg-gradient-to-r from-transparent via-dark-outline/40 to-transparent"></div>
+    <div class="absolute inset-x-0 top-[34%] h-40 bg-[radial-gradient(ellipse_60%_80%_at_50%_50%,rgba(143,216,236,0.08),transparent_70%)] blur-2xl"></div>
+  </div>
+
+  <!-- Living atmosphere: drifting clouds and dual-depth fog -->
+  <div
+    aria-hidden="true"
+    class="realm-clouds pointer-events-none absolute -inset-x-16 top-0 z-[3] h-64 bg-[radial-gradient(ellipse_65%_55%_at_30%_30%,rgba(143,216,236,0.12),transparent_70%),radial-gradient(ellipse_55%_50%_at_72%_40%,rgba(129,156,203,0.14),transparent_72%)] blur-2xl"
+  >
+  </div>
+  <div aria-hidden="true" class="realm-fog-far pointer-events-none absolute -inset-x-20 bottom-24 z-[14] h-44 bg-gradient-to-r from-transparent via-dark-secondary/10 to-transparent blur-2xl">
+  </div>
+  <div aria-hidden="true" class="realm-fog-near pointer-events-none absolute -inset-x-24 bottom-0 z-[17] h-32 bg-gradient-to-t from-dark-surface via-dark-secondary/10 to-transparent blur-xl">
+  </div>
+
+  <!-- Central crystal volumetric aether core -->
+  <div
+    id="sanctum-aether-core"
+    aria-hidden="true"
+    class="sanctum-aether-core pointer-events-none absolute inset-0 z-[4] flex items-start justify-center pt-6 opacity-60 transition-colors duration-700"
+  >
+    <div
+      id="sanctum-aether-orb"
+      class="h-[240px] w-[420px] rounded-full blur-3xl transition-all duration-700 sm:h-[320px] sm:w-[520px] lg:h-[380px] lg:w-[620px]"
+      style={`background-color: ${active.tint}`}
+    >
+    </div>
+  </div>
+
+  <!-- Spatial chapter territories -->
+  <div class="realm-track relative h-full w-full">
+    {
+      chapters.map((chapter, index) => {
+        const position = realmPosition(index, 0, total);
+        const hidden = position === "far-left" || position === "far-right";
+        return (
+          <article data-slide={index} data-pos={position} class="realm-layer" aria-hidden={hidden ? "true" : "false"}>
+            <ChapterArt index={index} tint={chapter.tint} class="realm-art absolute inset-0 h-full w-full" />
+            <div class="realm-portal-chrome absolute inset-0 flex flex-col justify-between bg-gradient-to-t from-dark-surface via-dark-surface/45 to-transparent p-4 transition-opacity duration-300">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm uppercase tracking-widest text-dark-primary">◆ {pad2(index + 1)}</span>
+                <span class="h-px w-4 bg-dark-primary/50" />
+              </div>
+              <div>
+                <p class="mb-0.5 font-label text-label-sm uppercase tracking-widest text-dark-secondary">{chapter.category}</p>
+                <h4 class="font-display text-title-md leading-tight text-dark-on-surface">{chapter.name}</h4>
+              </div>
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
+
+  <!-- Project-specific environmental signatures -->
+  <div id="territory-aura" aria-hidden="true" class="pointer-events-none absolute inset-0 z-[13]">
+    {chapters.map((_, index) => <TerritorySig index={index} active={index === 0} />)}
+  </div>
+
+  <!-- Interactive main aether crystal conduit -->
+  <button
+    id="realm-crystal-vessel"
+    type="button"
+    data-crystal-state="active"
+    aria-label="Resonate aether crystal"
+    class="realm-crystal-vessel group absolute left-1/2 top-4 z-[26] flex h-14 w-14 -translate-x-1/2 cursor-pointer items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-dark-primary sm:top-10 sm:h-20 sm:w-20"
+  >
+    <span id="crystal-resonance-ring" aria-hidden="true" class="crystal-resonance-ring pointer-events-none absolute inset-2 rounded-full border border-dark-secondary/0"></span>
+    <span aria-hidden="true" class="crystal-halo-ring pointer-events-none absolute inset-3 rotate-45 border border-dark-primary/30 transition-all duration-500"></span>
+    <svg viewBox="0 0 64 80" class="crystal-core-svg h-9 w-7 overflow-visible sm:h-11 sm:w-9" aria-hidden="true">
+      <polygon points="32,4 52,32 32,76 12,32" fill="rgba(143,216,236,0.22)" stroke="rgba(143,216,236,0.82)" stroke-width="1.2"></polygon>
+      <polygon points="32,12 43,32 32,64 21,32" fill="rgba(201,169,97,0.18)" stroke="rgba(201,169,97,0.7)" stroke-width="0.9"></polygon>
+      <line x1="32" y1="4" x2="32" y2="76" stroke="rgba(232,229,238,0.55)" stroke-width="0.8"></line>
+    </svg>
+  </button>
+
+  <!-- Seamless edge vignettes -->
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-[15] bg-gradient-to-t from-dark-surface via-dark-surface/25 via-[28%] to-dark-surface/75"></div>
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-[15] bg-gradient-to-r from-dark-surface/95 via-transparent via-[32%] to-dark-surface/90"></div>
+  <div aria-hidden="true" class="pointer-events-none absolute bottom-0 left-0 z-[16] h-[360px] w-[640px] max-w-full bg-gradient-to-tr from-dark-surface via-dark-surface/80 to-transparent"></div>
+
+  <!-- Aether shift transit current -->
+  <div id="aether-shift-wave" aria-hidden="true" class="aether-shift-wave pointer-events-none absolute inset-y-0 left-1/4 z-[18] w-1/2 bg-gradient-to-r from-transparent via-dark-secondary/25 to-transparent opacity-0 blur-xl"></div>
+
+  <!-- Floating crystal motes -->
+  <canvas id="coverflow-motes-canvas" aria-hidden="true" class="pointer-events-none absolute inset-0 z-[19] h-full w-full"></canvas>
+
+  <!-- Lower-left editorial information layer: three tiers only -->
+  <div id="realm-hud" class="pointer-events-auto absolute bottom-4 left-4 right-4 z-30 max-w-lg sm:bottom-8 sm:left-8 sm:right-auto">
+    <span id="hud-chapter" class="mb-2 block font-label text-label-sm uppercase tracking-widest text-dark-primary">
+      Chapter {pad2(1)}
+    </span>
+
+    <h4 id="hud-title" class="mb-1.5 font-display text-display-md-mobile text-dark-on-surface drop-shadow-md sm:text-display-md">
+      {active.name}
+    </h4>
+
+    <p id="hud-category" class="mb-3 font-label text-label-sm uppercase tracking-wider text-dark-secondary">
+      {active.category}{active.pushedAt ? ` · ${active.pushedAt.slice(0, 4)}` : ""}
+    </p>
+
+    <p id="hud-desc" class="mb-4 line-clamp-2 max-w-[38ch] font-body text-body-md leading-relaxed text-dark-on-surface/90">
+      {active.description}
+    </p>
+
+    <div id="hud-meta-row" class="flex flex-wrap items-center justify-between gap-4 border-t border-dark-primary/25 pt-3">
+      <span id="hud-signal" class="font-label text-label-sm tabular-nums text-dark-on-surface-variant">
+        ★ {active.stars} · updated {active.pushedAt ? active.pushedAt.slice(0, 10) : "—"}
+      </span>
+      <button
+        id="hud-discover"
+        type="button"
+        data-open-modal="0"
+        class="btn-shimmer inline-flex items-center gap-2 rounded-sm border border-dark-primary bg-dark-primary-container/85 px-5 py-2 font-label text-label-sm uppercase text-dark-on-primary-container transition-colors duration-100 ease-cursor-snap hover:bg-dark-primary hover:text-dark-on-primary"
+      >
+        <span>Open Dossier</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Chapter pagination pips -->
+<div id="carousel-dots" class="mt-gutter-md flex flex-wrap items-center justify-between gap-4">
+  <div class="flex items-center gap-2" role="tablist" aria-label="Select project chapter">
+    {
+      chapters.map((chapter, index) => (
+        <button
+          type="button"
+          role="tab"
+          data-dot={index}
+          aria-selected={index === 0 ? "true" : "false"}
+          aria-label={`Chapter ${pad2(index + 1)}: ${chapter.name}`}
+          class={index === 0 ? initialDot : idleDot}
+        />
+      ))
+    }
+  </div>
+  <span id="carousel-hint" class="font-label text-label-sm text-dark-on-surface-variant">Click side portals, drag, swipe, or use arrows</span>
+</div>
+
+<style>
+  .realm-stage {
+    perspective: 1650px;
+    perspective-origin: 50% 48%;
+    background-color: #090b13;
+    --px: 0px;
+    --py: 0px;
+    --cam-x: 0px;
+    --cam-y: 0px;
+    --cam-scale: 1.02;
+    --shift-dir: 0px;
+    --portal-offset: 0px;
+    --portal-w: 160px;
+    --portal-h: 210px;
+  }
+
+  .realm-bg-horizon {
+    transform: translate3d(calc(var(--px) * 0.22 + var(--cam-x) * 0.35), calc(var(--py) * 0.16 + var(--cam-y) * 0.35), 0)
+      scale(1.05);
+    transition:
+      transform 620ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 600ms ease,
+      filter 600ms ease;
+  }
+
+  @keyframes realm-cloud-drift {
+    0% { transform: translate3d(-4%, 0, 0) scale(1.04); opacity: 0.28; }
+    50% { transform: translate3d(4%, -1.5%, 0) scale(1.07); opacity: 0.44; }
+    100% { transform: translate3d(-4%, 0, 0) scale(1.04); opacity: 0.28; }
+  }
+
+  @keyframes realm-fog-far {
+    0% { transform: translate3d(-6%, 0, 0); opacity: 0.26; }
+    50% { transform: translate3d(5%, 0, 0); opacity: 0.42; }
+    100% { transform: translate3d(-6%, 0, 0); opacity: 0.26; }
+  }
+
+  @keyframes realm-fog-near {
+    0% { transform: translate3d(5%, 0, 0); opacity: 0.2; }
+    50% { transform: translate3d(-5%, 0, 0); opacity: 0.36; }
+    100% { transform: translate3d(5%, 0, 0); opacity: 0.2; }
+  }
+
+  .realm-clouds { animation: realm-cloud-drift 32s ease-in-out infinite; }
+  .realm-fog-far { animation: realm-fog-far 26s ease-in-out infinite; }
+  .realm-fog-near { animation: realm-fog-near 19s ease-in-out infinite; }
+
+  .realm-track { transform-style: preserve-3d; }
+
+  .realm-layer {
+    position: absolute;
+    transform-style: preserve-3d;
+    transition:
+      transform 780ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 620ms ease,
+      filter 620ms ease;
+    will-change: transform, opacity;
+  }
+
+  /* Active chapter: expansive panoramic environment */
+  .realm-layer[data-pos="center"] {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 12;
+    opacity: 1;
+    transform: translate3d(calc(var(--px) * -0.52 + var(--cam-x)), calc(var(--py) * -0.36 + var(--cam-y)), 0)
+      scale(var(--cam-scale));
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .realm-layer[data-pos="center"] .realm-art {
+    opacity: 0.96;
+    filter: saturate(1.06) brightness(0.98) contrast(1.03);
+    -webkit-mask-image: radial-gradient(ellipse 92% 88% at 54% 46%, rgba(0, 0, 0, 0.98) 48%, rgba(0, 0, 0, 0.55) 76%, transparent 100%);
+    mask-image: radial-gradient(ellipse 92% 88% at 54% 46%, rgba(0, 0, 0, 0.98) 48%, rgba(0, 0, 0, 0.55) 76%, transparent 100%);
+    transition: filter 620ms ease, opacity 620ms ease;
+  }
+
+  .realm-stage[data-motion-state="hover"] .realm-layer[data-pos="center"] .realm-art {
+    filter: saturate(1.1) brightness(1.02) contrast(1.04);
+  }
+
+  .realm-layer[data-pos="center"] .realm-portal-chrome {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Lateral chapters: angled dimensional portals (phones: hidden) */
+  .realm-layer[data-pos="left"],
+  .realm-layer[data-pos="right"] {
+    left: 50%;
+    top: 29%;
+    width: var(--portal-w);
+    height: var(--portal-h);
+    z-index: 24;
+    opacity: 0;
+    pointer-events: none;
+    cursor: pointer;
+    border: 1px solid rgba(201, 169, 97, 0.42);
+    border-radius: 2px;
+    overflow: hidden;
+    background-color: rgba(9, 11, 19, 0.78);
+    box-shadow:
+      0 24px 60px rgba(3, 5, 11, 0.9),
+      0 0 28px rgba(143, 216, 236, 0.14);
+  }
+
+  .realm-layer[data-pos="left"] {
+    transform: translate3d(calc(-50% - var(--portal-offset) + var(--px) * 0.65), calc(-50% + var(--py) * 0.3), -110px)
+      scale(0.84) rotateY(34deg);
+  }
+
+  .realm-layer[data-pos="right"] {
+    transform: translate3d(calc(-50% + var(--portal-offset) + var(--px) * 0.65), calc(-50% + var(--py) * 0.3), -110px)
+      scale(0.84) rotateY(-34deg);
+  }
+
+  .realm-layer[data-pos="left"]:hover {
+    transform: translate3d(calc(-50% - var(--portal-offset) + 6px + var(--px) * 0.65), calc(-50% + var(--py) * 0.3), -68px)
+      scale(0.88) rotateY(28deg);
+    border-color: rgba(201, 169, 97, 0.88);
+    box-shadow:
+      0 28px 68px rgba(3, 5, 11, 0.95),
+      0 0 42px rgba(201, 169, 97, 0.24),
+      0 0 28px rgba(143, 216, 236, 0.22);
+  }
+
+  .realm-layer[data-pos="right"]:hover {
+    transform: translate3d(calc(-50% + var(--portal-offset) - 6px + var(--px) * 0.65), calc(-50% + var(--py) * 0.3), -68px)
+      scale(0.88) rotateY(-28deg);
+    border-color: rgba(201, 169, 97, 0.88);
+    box-shadow:
+      0 28px 68px rgba(3, 5, 11, 0.95),
+      0 0 42px rgba(201, 169, 97, 0.24),
+      0 0 28px rgba(143, 216, 236, 0.22);
+  }
+
+  .realm-layer[data-pos="left"] .realm-art,
+  .realm-layer[data-pos="right"] .realm-art {
+    opacity: 0.72;
+    filter: saturate(0.8) brightness(0.76) contrast(0.96);
+    transition: opacity 420ms ease, filter 420ms ease, transform 600ms ease;
+  }
+
+  .realm-layer[data-pos="left"]:hover .realm-art,
+  .realm-layer[data-pos="right"]:hover .realm-art {
+    opacity: 0.95;
+    filter: saturate(1) brightness(0.94) contrast(1.02);
+    transform: scale(1.06);
+  }
+
+  .realm-layer[data-pos="far-left"],
+  .realm-layer[data-pos="far-right"] {
+    left: 50%;
+    top: 39%;
+    width: 235px;
+    height: 315px;
+    z-index: 6;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .realm-layer[data-pos="far-left"] {
+    transform: translate3d(calc(-50% - 580px), -50%, -320px) scale(0.66) rotateY(42deg);
+  }
+
+  .realm-layer[data-pos="far-right"] {
+    transform: translate3d(calc(-50% + 580px), -50%, -320px) scale(0.66) rotateY(-42deg);
+  }
+
+  /* Living crystal vessel: dormant, active, resonance, awakening */
+  @keyframes crystal-active-pulse {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 14px rgba(143, 216, 236, 0.35)); opacity: 0.78; }
+    50% { transform: scale(1.04); filter: drop-shadow(0 0 24px rgba(143, 216, 236, 0.62)); opacity: 0.96; }
+  }
+
+  @keyframes crystal-resonance-wave {
+    0% { transform: scale(0.65); opacity: 0.85; border-color: rgba(143, 216, 236, 0.85); }
+    60% { border-color: rgba(201, 169, 97, 0.55); }
+    100% { transform: scale(2.4); opacity: 0; border-color: rgba(143, 216, 236, 0); }
+  }
+
+  @keyframes crystal-awakening-flare {
+    0% { transform: scale(0.95); filter: drop-shadow(0 0 18px rgba(143, 216, 236, 0.45)); }
+    45% { transform: scale(1.12); filter: drop-shadow(0 0 40px rgba(143, 216, 236, 0.9)) drop-shadow(0 0 18px rgba(201, 169, 97, 0.55)); }
+    100% { transform: scale(1); filter: drop-shadow(0 0 20px rgba(143, 216, 236, 0.5)); }
+  }
+
+  .realm-crystal-vessel {
+    transition:
+      transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 480ms ease;
+  }
+
+  .realm-crystal-vessel[data-crystal-state="dormant"] .crystal-core-svg {
+    opacity: 0.46;
+    filter: drop-shadow(0 0 10px rgba(129, 156, 203, 0.25));
+  }
+
+  .realm-crystal-vessel[data-crystal-state="active"] .crystal-core-svg {
+    animation: crystal-active-pulse 5.6s ease-in-out infinite;
+  }
+
+  .realm-crystal-vessel[data-crystal-state="resonance"] .crystal-core-svg {
+    filter: drop-shadow(0 0 30px rgba(143, 216, 236, 0.82)) drop-shadow(0 0 12px rgba(201, 169, 97, 0.48));
+  }
+
+  .realm-crystal-vessel[data-crystal-state="awakening"] .crystal-core-svg {
+    animation: crystal-awakening-flare 760ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .realm-crystal-vessel:hover .crystal-halo-ring {
+    border-color: rgba(201, 169, 97, 0.72);
+    transform: scale(1.12) rotate(45deg);
+  }
+
+  .crystal-resonance-ring.is-pulsing {
+    animation: crystal-resonance-wave 920ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  /* Four-phase aether shift (~1.36s) */
+  @keyframes aether-wave-sweep {
+    0% { opacity: 0; transform: translateX(-45%) scaleX(0.75); }
+    45% { opacity: 0.85; transform: translateX(0%) scaleX(1.1); }
+    100% { opacity: 0; transform: translateX(45%) scaleX(0.8); }
+  }
+
+  @keyframes sanctum-crystal-surge {
+    0% { opacity: 0.45; transform: scale(1); }
+    40% { opacity: 0.95; transform: scale(1.08); }
+    100% { opacity: 0.58; transform: scale(1); }
+  }
+
+  .aether-shift-wave.is-sweeping {
+    animation: aether-wave-sweep 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .sanctum-aether-core.is-surging {
+    animation: sanctum-crystal-surge 820ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .realm-stage[data-phase="departure"] .realm-layer[data-pos="center"] {
+    opacity: 0.42;
+    transform: translate3d(var(--shift-dir), 0, -48px) scale(0.972);
+    transition-duration: 280ms;
+  }
+
+  .realm-stage[data-phase="departure"] .realm-bg-horizon {
+    opacity: 0.5;
+    transform: translate3d(calc(var(--shift-dir) * 0.35), 0, 0) scale(1.02);
+    transition-duration: 280ms;
+  }
+
+  .realm-stage[data-phase="departure"] #realm-hud,
+  .realm-stage[data-phase="transit"] #realm-hud {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  .realm-stage[data-phase="transit"] .realm-layer[data-pos="center"] {
+    opacity: 0.3;
+    transform: translate3d(calc(var(--shift-dir) * -0.45), 0, -30px) scale(1.055);
+    transition-duration: 380ms;
+  }
+
+  .realm-stage[data-phase="arrival"] .realm-layer[data-pos="center"] {
+    opacity: 1;
+    transition-duration: 360ms;
+  }
+
+  .realm-stage[data-phase="arrival"] #realm-hud {
+    opacity: 0.25;
+    transform: translateY(6px);
+  }
+
+  .realm-stage[data-phase="reveal"] #realm-hud {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .realm-stage[data-phase="reveal"] #hud-title {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 280ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .realm-stage[data-phase="reveal"] #hud-desc,
+  .realm-stage[data-phase="reveal"] #hud-meta-row {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 320ms ease 90ms, transform 340ms cubic-bezier(0.22, 1, 0.36, 1) 90ms;
+  }
+
+  .realm-stage[data-phase="departure"] #hud-title,
+  .realm-stage[data-phase="transit"] #hud-title,
+  .realm-stage[data-phase="arrival"] #hud-title {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  .realm-stage[data-phase="departure"] #hud-desc,
+  .realm-stage[data-phase="departure"] #hud-meta-row,
+  .realm-stage[data-phase="transit"] #hud-desc,
+  .realm-stage[data-phase="transit"] #hud-meta-row,
+  .realm-stage[data-phase="arrival"] #hud-desc,
+  .realm-stage[data-phase="arrival"] #hud-meta-row {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  #realm-hud {
+    transition:
+      opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Progressive enhancement: portals only where there is room for them */
+  @media (min-width: 768px) {
+    .realm-stage {
+      --portal-offset: 250px;
+      --portal-w: 170px;
+      --portal-h: 222px;
+    }
+
+    .realm-layer[data-pos="left"],
+    .realm-layer[data-pos="right"] {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .realm-stage {
+      --portal-offset: 320px;
+      --portal-w: 180px;
+      --portal-h: 235px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .realm-stage {
+      --portal-offset: 390px;
+      --portal-w: 196px;
+      --portal-h: 256px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .realm-clouds,
+    .realm-fog-far,
+    .realm-fog-near,
+    .realm-crystal-vessel .crystal-core-svg {
+      animation: none !important;
+    }
+
+    .realm-layer,
+    .realm-bg-horizon,
+    #realm-hud {
+      transition-duration: 120ms !important;
+    }
+  }
+</style>

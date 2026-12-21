@@ -1,0 +1,334 @@
+---
+import Icon from "./Icon.astro";
+
+// Deterministic ember field for the title stage (no randomness at build time).
+const embers = Array.from({ length: 10 }, (_, index) => ({
+  left: 6 + index * 9.5,
+  delay: -((index % 5) * 1.6),
+  duration: 6.5 + (index % 4) * 1.4,
+  gold: index % 3 === 0,
+}));
+---
+
+<div
+  id="project-modal"
+  hidden
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modal-title"
+  class="fixed inset-0 z-50 flex items-center justify-center bg-dark-surface/90 p-gutter-md backdrop-blur-md sm:p-gutter-lg"
+>
+  <div id="modal-panel" class="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-sm border border-dark-primary/70 bg-dark-surface-container shadow-2xl">
+    <span aria-hidden="true" class="pointer-events-none absolute left-0 top-0 z-20 h-3 w-3 border-l border-t border-dark-primary"></span>
+    <span aria-hidden="true" class="pointer-events-none absolute right-0 top-0 z-20 h-3 w-3 border-r border-t border-dark-primary"></span>
+    <span aria-hidden="true" class="pointer-events-none absolute bottom-0 left-0 z-20 h-3 w-3 border-b border-l border-dark-primary"></span>
+    <span aria-hidden="true" class="pointer-events-none absolute bottom-0 right-0 z-20 h-3 w-3 border-b border-r border-dark-primary"></span>
+
+    <!-- Title screen stage: atmosphere, emblem, metallic title -->
+    <div class="relative h-40 overflow-hidden border-b border-dark-outline-variant sm:h-56">
+      <div
+        id="modal-banner"
+        class="absolute inset-0 bg-[radial-gradient(ellipse_70%_90%_at_50%_30%,rgba(143,216,236,0.28),rgba(9,11,19,0.96)_70%)]"
+      >
+      </div>
+
+      <div aria-hidden="true" class="modal-fog modal-fog-a"></div>
+      <div aria-hidden="true" class="modal-fog modal-fog-b"></div>
+
+      {
+        embers.map((ember) => (
+          <span
+            aria-hidden="true"
+            class="modal-ember"
+            style={`left:${ember.left}%;animation-delay:${ember.delay}s;animation-duration:${ember.duration}s;${
+              ember.gold ? "--ember-color: var(--color-dark-primary);" : ""
+            }`}
+          />
+        ))
+      }
+
+      <span
+        id="modal-plate-badge"
+        class="absolute left-4 top-4 z-20 rounded-sm border border-dark-primary/50 bg-dark-surface/85 px-2.5 py-1 font-label text-label-sm uppercase tracking-widest text-dark-primary"
+      >
+        No. 01
+      </span>
+
+      <button
+        id="modal-close"
+        type="button"
+        aria-label="Close project preview"
+        class="absolute right-4 top-4 z-20 inline-flex h-9 w-9 items-center justify-center rounded-sm border border-dark-outline bg-dark-surface/85 text-dark-on-surface hover:border-dark-primary hover:text-dark-primary"
+      >
+        <Icon name="close" class="h-5 w-5" />
+      </button>
+
+      <svg
+        viewBox="0 0 64 80"
+        aria-hidden="true"
+        class="modal-emblem absolute left-1/2 top-[32%] h-16 w-11 sm:h-24 sm:w-16"
+      >
+        <polygon points="32,4 52,32 32,76 12,32" fill="rgba(143,216,236,0.16)" stroke="rgba(143,216,236,0.7)" stroke-width="1"></polygon>
+        <polygon points="32,12 43,32 32,64 21,32" fill="rgba(201,169,97,0.14)" stroke="rgba(201,169,97,0.6)" stroke-width="0.8"></polygon>
+        <line x1="32" y1="4" x2="32" y2="76" stroke="rgba(232,229,238,0.45)" stroke-width="0.7"></line>
+      </svg>
+
+      <div
+        class="absolute inset-x-0 bottom-0 z-10 flex flex-col items-center bg-gradient-to-t from-dark-surface-container via-dark-surface-container/60 to-transparent px-4 pb-5 pt-16 text-center"
+      >
+        <span id="modal-chapter" class="font-label text-label-sm uppercase tracking-[0.25em] text-dark-primary">
+          Chapter 01
+        </span>
+        <h3
+          id="modal-title"
+          class="modal-title-metal mt-1 font-display text-display-md-mobile uppercase tracking-wider sm:text-display-md"
+        >
+        </h3>
+        <div class="mt-2 flex items-center justify-center gap-3">
+          <span aria-hidden="true" class="h-px w-10 bg-gradient-to-r from-transparent to-dark-primary/70"></span>
+          <span id="modal-category" class="font-label text-label-sm uppercase tracking-widest text-dark-secondary">Open Source</span>
+          <span aria-hidden="true" class="h-px w-10 bg-gradient-to-l from-transparent to-dark-primary/70"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="space-y-5 p-gutter-md sm:p-gutter-xl">
+      <!-- Factual sheet first: every row traces to the archive payload -->
+      <dl id="modal-sheet" class="grid grid-cols-1 gap-x-8 gap-y-3 border-t border-dark-outline-variant/50 pt-4 sm:grid-cols-2">
+        <div data-dossier-field="field">
+          <dt class="mb-0.5 font-label text-label-sm uppercase tracking-wider text-dark-primary">Field</dt>
+          <dd id="modal-field" class="font-body text-body-md text-dark-on-surface-variant"></dd>
+        </div>
+        <div data-dossier-field="updated">
+          <dt class="mb-0.5 font-label text-label-sm uppercase tracking-wider text-dark-primary">Updated</dt>
+          <dd id="modal-updated" class="font-label text-label-md tabular-nums text-dark-on-surface-variant"></dd>
+        </div>
+        <div data-dossier-field="signal">
+          <dt class="mb-0.5 font-label text-label-sm uppercase tracking-wider text-dark-primary">Signal</dt>
+          <dd id="modal-signal" class="font-label text-label-md tabular-nums text-dark-on-surface"></dd>
+        </div>
+        <div data-dossier-field="source">
+          <dt class="mb-0.5 font-label text-label-sm uppercase tracking-wider text-dark-primary">Source</dt>
+          <dd>
+            <a
+              id="modal-source"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-label text-label-md text-dark-secondary underline-offset-4 hover:underline"
+            >
+            </a>
+          </dd>
+        </div>
+        <div data-dossier-field="live" class="sm:col-span-2" hidden>
+          <dt class="mb-0.5 font-label text-label-sm uppercase tracking-wider text-dark-secondary">Live</dt>
+          <dd>
+            <a
+              id="modal-live"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-label text-label-md text-dark-secondary underline-offset-4 hover:underline"
+            >
+            </a>
+          </dd>
+        </div>
+      </dl>
+
+      <section class="border-t border-dark-outline-variant/50 pt-3">
+        <h4 class="mb-1 font-label text-label-sm uppercase tracking-wider text-dark-primary">Overview</h4>
+        <p id="modal-desc" class="text-pretty font-body text-body-md leading-relaxed text-dark-on-surface/90"></p>
+      </section>
+
+      <div id="modal-tech" class="flex flex-wrap items-center gap-2"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-4 border-t border-dark-outline-variant/60 pt-4">
+        <div class="flex items-center gap-3">
+          <button
+            id="modal-prev"
+            type="button"
+            aria-label="Previous project"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-dark-outline-variant/70 text-dark-on-surface-variant transition-colors duration-100 hover:border-dark-primary hover:text-dark-primary"
+          >
+            ←
+          </button>
+          <span id="modal-counter" class="font-label text-label-sm tabular-nums text-dark-on-surface-variant">01 / 01</span>
+          <button
+            id="modal-next"
+            type="button"
+            aria-label="Next project"
+            class="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-dark-outline-variant/70 text-dark-on-surface-variant transition-colors duration-100 hover:border-dark-primary hover:text-dark-primary"
+          >
+            →
+          </button>
+        </div>
+        <div class="modal-menu flex flex-col items-end gap-1.5">
+          <button id="modal-close-btn" type="button" class="menu-item">Return to Archive</button>
+          <a
+            id="modal-case-study"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="menu-item is-primary"
+          >
+            <span>Open Source Archive</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .modal-fog {
+    position: absolute;
+    inset: -20%;
+    pointer-events: none;
+    filter: blur(24px);
+    opacity: 0.55;
+  }
+
+  .modal-fog-a {
+    background: radial-gradient(ellipse 45% 40% at 30% 45%, var(--tint, rgba(143, 216, 236, 0.35)), transparent 70%);
+    animation: modal-fog-a 26s ease-in-out infinite;
+  }
+
+  .modal-fog-b {
+    background: radial-gradient(ellipse 40% 38% at 70% 60%, rgba(201, 169, 97, 0.2), transparent 72%);
+    animation: modal-fog-b 34s ease-in-out infinite;
+  }
+
+  @keyframes modal-fog-a {
+    0%, 100% { transform: translate3d(-3%, 0, 0) scale(1); }
+    50% { transform: translate3d(3%, -2%, 0) scale(1.06); }
+  }
+
+  @keyframes modal-fog-b {
+    0%, 100% { transform: translate3d(3%, 1%, 0) scale(1.04); }
+    50% { transform: translate3d(-3%, -1%, 0) scale(1); }
+  }
+
+  .modal-ember {
+    position: absolute;
+    bottom: -6px;
+    height: 2px;
+    width: 2px;
+    border-radius: 9999px;
+    background: var(--ember-color, var(--tint, #8fd8ec));
+    opacity: 0;
+    animation-name: modal-ember-rise;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  @keyframes modal-ember-rise {
+    0% { transform: translateY(0); opacity: 0; }
+    12% { opacity: 0.6; }
+    80% { opacity: 0.15; }
+    100% { transform: translateY(-190px); opacity: 0; }
+  }
+
+  .modal-emblem {
+    transform: translate(-50%, -50%);
+    filter:
+      drop-shadow(0 0 18px var(--tint, rgba(143, 216, 236, 0.4)))
+      drop-shadow(0 0 46px var(--tint, rgba(143, 216, 236, 0.18)));
+  }
+
+  #project-modal.is-open .modal-emblem {
+    animation: modal-emblem-levitate 9s ease-in-out infinite;
+  }
+
+  @keyframes modal-emblem-levitate {
+    0%, 100% { transform: translate(-50%, -50%) translateY(0); }
+    50% { transform: translate(-50%, -50%) translateY(-6px); }
+  }
+
+  .modal-title-metal {
+    color: var(--color-dark-on-surface);
+  }
+
+  @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .modal-title-metal {
+      background-image: linear-gradient(180deg, #f7f4ea 0%, #dcd5bf 32%, #948b70 50%, #ece7d6 64%, #b0a688 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.6)) drop-shadow(0 0 18px rgba(143, 216, 236, 0.14));
+    }
+  }
+
+  #project-modal.is-open #modal-title {
+    animation: modal-title-in 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes modal-title-in {
+    0% { opacity: 0; letter-spacing: 0.3em; transform: translateY(4px); }
+    100% { opacity: 1; letter-spacing: 0.05em; transform: translateY(0); }
+  }
+
+  #project-modal.is-open #modal-chapter {
+    animation: modal-field-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  #project-modal.is-open #modal-category {
+    animation: modal-field-in 460ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+  }
+
+  /* Menu rows: the FF cursor follows the focused or hovered entry */
+  .menu-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-label);
+    font-size: var(--text-label-sm);
+    line-height: var(--text-label-sm--line-height);
+    letter-spacing: var(--text-label-sm--letter-spacing);
+    text-transform: uppercase;
+    color: var(--color-dark-on-surface-variant);
+    transition: color 160ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .menu-item::before {
+    content: "◆";
+    font-size: 0.6em;
+    color: var(--color-dark-primary);
+    opacity: 0;
+    transform: translateX(-6px);
+    transition: opacity 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .menu-item:hover,
+  .menu-item:focus-visible {
+    color: var(--color-dark-primary);
+    transform: translateX(-2px);
+  }
+
+  .menu-item:hover::before,
+  .menu-item:focus-visible::before,
+  .menu-item.is-primary::before {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .menu-item.is-primary {
+    color: var(--color-dark-primary);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .modal-fog,
+    .modal-ember,
+    .modal-emblem,
+    #project-modal.is-open .modal-emblem,
+    #project-modal.is-open #modal-title,
+    #project-modal.is-open #modal-chapter,
+    #project-modal.is-open #modal-category {
+      animation: none !important;
+    }
+
+    .menu-item {
+      transition: none;
+    }
+  }
+</style>

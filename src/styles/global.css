@@ -1,0 +1,406 @@
+@import "tailwindcss";
+
+/*
+ * Crystal Archive design tokens, ported from the Tailwind CDN config of the
+ * approved mockup (ux/code.html): palette, ceremonial type scale, gutter
+ * rhythm and the two interaction easings.
+ */
+@theme {
+  /* Palette */
+  --color-obsidian-indigo: #0b0d16;
+  --color-antique-gold: #c9a961;
+  --color-crystal-cyan: #8fd8ec;
+  --color-materia-ts: #5ba4f5;
+  --color-materia-py: #58b970;
+  --color-materia-js: #e5c05c;
+  --color-materia-tex: #8fd8ec;
+
+  --color-dark-surface: #0b0d16;
+  --color-dark-surface-container-low: #101320;
+  --color-dark-surface-container: #141828;
+  --color-dark-surface-container-high: #1c2238;
+  --color-dark-on-surface: #e8e5ee;
+  --color-dark-on-surface-variant: #9ea1b5;
+  --color-dark-primary: #c9a961;
+  --color-dark-on-primary: #141004;
+  --color-dark-primary-container: #251e0e;
+  --color-dark-on-primary-container: #f2dfb1;
+  --color-dark-secondary: #8fd8ec;
+  --color-dark-on-secondary: #041b22;
+  --color-dark-secondary-container: #0b2933;
+  --color-dark-on-secondary-container: #bbebf8;
+  --color-dark-outline: #7a6533;
+  --color-dark-outline-variant: #332d22;
+
+  /* Families */
+  --font-display: "Cinzel", serif;
+  --font-headline: "Cinzel", serif;
+  --font-title: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "JetBrains Mono", monospace;
+
+  /* Ceremonial type scale */
+  --text-display-lg: 64px;
+  --text-display-lg--line-height: 72px;
+  --text-display-lg--letter-spacing: 2px;
+  --text-display-lg--font-weight: 600;
+  --text-display-lg-mobile: 32px;
+  --text-display-lg-mobile--line-height: 38px;
+  --text-display-lg-mobile--letter-spacing: 1.5px;
+  --text-display-lg-mobile--font-weight: 600;
+  --text-display-md: 40px;
+  --text-display-md--line-height: 48px;
+  --text-display-md--letter-spacing: 1.5px;
+  --text-display-md--font-weight: 600;
+  --text-display-md-mobile: 26px;
+  --text-display-md-mobile--line-height: 32px;
+  --text-display-md-mobile--letter-spacing: 1px;
+  --text-display-md-mobile--font-weight: 600;
+  --text-headline-lg: 28px;
+  --text-headline-lg--line-height: 36px;
+  --text-headline-lg--letter-spacing: 1.2px;
+  --text-headline-lg--font-weight: 600;
+  --text-headline-md: 22px;
+  --text-headline-md--line-height: 28px;
+  --text-headline-md--letter-spacing: 1px;
+  --text-headline-md--font-weight: 500;
+  --text-title-lg: 18px;
+  --text-title-lg--line-height: 26px;
+  --text-title-lg--font-weight: 500;
+  --text-title-md: 15px;
+  --text-title-md--line-height: 22px;
+  --text-title-md--letter-spacing: 0.2px;
+  --text-title-md--font-weight: 500;
+  --text-body-lg: 16px;
+  --text-body-lg--line-height: 26px;
+  --text-body-lg--font-weight: 400;
+  --text-body-md: 14px;
+  --text-body-md--line-height: 22px;
+  --text-body-md--font-weight: 400;
+  --text-label-lg: 13px;
+  --text-label-lg--line-height: 18px;
+  --text-label-lg--letter-spacing: 1px;
+  --text-label-lg--font-weight: 500;
+  --text-label-md: 12px;
+  --text-label-md--line-height: 16px;
+  --text-label-md--letter-spacing: 0.8px;
+  --text-label-md--font-weight: 400;
+  --text-label-sm: 11px;
+  --text-label-sm--line-height: 14px;
+  --text-label-sm--letter-spacing: 0.8px;
+  --text-label-sm--font-weight: 400;
+
+  /* Gutter rhythm */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 24px;
+
+  /* Edges */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-full: 9999px;
+
+  /* Interaction easings */
+  --ease-cursor-snap: ease-out;
+  --ease-panel-reveal: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-dark-surface);
+  }
+
+  body {
+    background-color: var(--color-dark-surface);
+    color: var(--color-dark-on-surface);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: rgb(201 169 97 / 0.3);
+    color: var(--color-dark-on-primary-container);
+  }
+
+  :focus-visible {
+    outline-color: var(--color-dark-secondary);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+}
+
+/* ── Film grain overlay ──────────────────────────────────────────────── */
+.film-grain-layer {
+  background-image: radial-gradient(rgba(232, 229, 238, 0.04) 1px, transparent 0);
+  background-size: 3px 3px;
+}
+
+/* ── Ceremonial motion ──────────────────────────────────────────────── */
+@keyframes astrolabe-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes crystal-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-10px) scale(1.015); }
+}
+
+/* Final Fantasy-style ceremonial title presentation */
+@keyframes ff-title-reveal {
+  0% { opacity: 0.85; letter-spacing: 0.14em; text-shadow: 0 0 24px rgba(143, 216, 236, 0.65); transform: translateY(3px); }
+  55% { opacity: 1; text-shadow: 0 0 16px rgba(143, 216, 236, 0.45); }
+  100% { opacity: 1; letter-spacing: 0.04em; transform: translateY(0); text-shadow: 0 0 0 transparent; }
+}
+
+@keyframes ff-flare-expand {
+  0% { transform: scaleX(0.25); opacity: 0.4; }
+  50% { opacity: 1; }
+  100% { transform: scaleX(1); opacity: 0.9; }
+}
+
+@keyframes ff-stagger-in {
+  0% { opacity: 0.75; transform: translateY(6px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-astrolabe { animation: astrolabe-spin 90s linear infinite; }
+.animate-crystal-float { animation: crystal-float 7s ease-in-out infinite; }
+.ff-title-anim { animation: ff-title-reveal 460ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.ff-flare-anim { transform-origin: center; animation: ff-flare-expand 520ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.ff-stagger-1 { animation: ff-stagger-in 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.ff-stagger-2 { animation: ff-stagger-in 360ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.ff-stagger-3 { animation: ff-stagger-in 400ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+.ff-flare-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(143, 216, 236, 0.35) 20%, rgba(143, 216, 236, 0.95) 50%, rgba(201, 169, 97, 0.45) 80%, transparent 100%);
+  box-shadow: 0 0 12px rgba(143, 216, 236, 0.45);
+}
+
+/* ── Glass sheen: pointer-tracked highlight on bordered panels ───────── */
+.glass-sheen { --mx: 50%; --my: 50%; }
+.glass-sheen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(380px circle at var(--mx) var(--my), rgba(143, 216, 236, 0.09), rgba(201, 169, 97, 0.04) 42%, transparent 72%);
+  opacity: 0;
+  transition: opacity 240ms ease;
+}
+.glass-sheen:hover::before { opacity: 1; }
+
+/* ── Shimmering primary buttons ─────────────────────────────────────── */
+.btn-shimmer { position: relative; overflow: hidden; }
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(201, 169, 97, 0.32), transparent);
+  transition: transform 450ms ease;
+}
+.btn-shimmer:hover::after { transform: translateX(100%); }
+
+/* ── About: the creator's dossier ───────────────────────────────────── */
+@keyframes dossier-mask-reveal {
+  0% { clip-path: inset(8% 0 12% 0); opacity: 0.2; transform: scale(1.03); }
+  100% { clip-path: inset(0 0 0 0); opacity: 1; transform: scale(1); }
+}
+
+@keyframes dossier-line-draw {
+  0% { transform: scaleX(0); opacity: 0.25; }
+  100% { transform: scaleX(1); opacity: 1; }
+}
+
+#about.is-revealed .dossier-portrait-reveal {
+  animation: dossier-mask-reveal 820ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+#about.is-revealed .dossier-gold-draw {
+  transform-origin: left center;
+  animation: dossier-line-draw 720ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.dimension-card {
+  transition: border-color 320ms ease, background-color 320ms ease, transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dimension-card:hover {
+  border-color: rgba(201, 169, 97, 0.65);
+  background-color: rgba(16, 19, 32, 0.9);
+  transform: translateY(-2px);
+}
+.dimension-card .dimension-accent {
+  transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease;
+}
+.dimension-card:hover .dimension-accent {
+  width: 100%;
+  opacity: 1;
+}
+
+/* ── Scrollable archive strips ─────────────────────────────────────── */
+.archive-scroll::-webkit-scrollbar { width: 4px; }
+.archive-scroll::-webkit-scrollbar-track { background: rgba(16, 19, 32, 0.5); }
+.archive-scroll::-webkit-scrollbar-thumb { background: rgba(201, 169, 97, 0.45); }
+
+/* ── Reduced motion: ceremonial decoration steps aside ────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .animate-astrolabe,
+  .animate-crystal-float,
+  .ff-title-anim,
+  .ff-flare-anim,
+  .ff-stagger-1,
+  .ff-stagger-2,
+  .ff-stagger-3 {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .glass-sheen::before { display: none; }
+  .btn-shimmer::after { display: none; }
+  #about.is-revealed .dossier-portrait-reveal,
+  #about.is-revealed .dossier-gold-draw { animation: none; }
+}
+
+/* ── World stage: the atmosphere the archive lives in ───────────────── */
+.world-tone {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1600ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+
+/* Continuous scroll-driven color script writes opacity every frame. */
+.is-continuous .world-tone {
+  transition: none;
+}
+
+.world-tone.is-active {
+  opacity: 1;
+  animation: world-drift 34s ease-in-out infinite;
+}
+
+@keyframes world-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-1.4%, 1%, 0) scale(1.035); }
+}
+
+/* ── Act dividers: cinematic interstitials between chapters ─────────── */
+.act-divider {
+  position: relative;
+  overflow: hidden;
+  padding-block: 2rem;
+}
+
+@media (min-width: 640px) {
+  .act-divider { padding-block: 2.75rem; }
+}
+
+.act-divider::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 50% 120% at 50% 50%, rgba(143, 216, 236, 0.05), transparent 70%);
+  opacity: 0;
+}
+
+.act-divider-line-a { transform-origin: right center; }
+.act-divider-line-b { transform-origin: left center; }
+
+/* The divider draws itself as it crosses the camera: one progress value
+   from the shared scroll clock feeds every part of the interstitial. */
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ready .act-divider::before {
+    opacity: calc(var(--divider-progress, 0) * 0.9);
+  }
+
+  .motion-ready .act-divider-line {
+    transform: scaleX(var(--divider-progress, 0));
+  }
+
+  .motion-ready .act-divider-core {
+    opacity: var(--divider-progress, 0);
+    transform: translateY(calc((1 - var(--divider-progress, 0)) * 6px));
+  }
+}
+
+/* ── Section titles: each one rises out of its own line mask ─────────── */
+.title-mask {
+  overflow: hidden;
+  padding-block: 0.08em;
+  margin-block: -0.08em;
+}
+
+@keyframes title-mask-rise {
+  0% { transform: translate3d(0, 112%, 0); opacity: 0.35; }
+  62% { opacity: 1; }
+  100% { transform: translate3d(0, 0, 0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-ready .title-mask > .chapter-title {
+    transform: translate3d(0, 112%, 0);
+    opacity: 0.35;
+  }
+
+  .motion-ready .is-revealed .title-mask > .chapter-title {
+    animation: title-mask-rise var(--title-reveal-dur, 760ms) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+}
+
+/* ── Dossier modal ceremony ─────────────────────────────────────────── */
+@keyframes modal-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modal-backdrop-out { from { opacity: 1; } to { opacity: 0; } }
+
+@keyframes modal-panel-in {
+  0% { opacity: 0; transform: translateY(14px) scale(0.985); clip-path: inset(6% 0 8% 0); }
+  100% { opacity: 1; transform: translateY(0) scale(1); clip-path: inset(0 0 0 0); }
+}
+
+@keyframes modal-panel-out {
+  0% { opacity: 1; transform: translateY(0) scale(1); clip-path: inset(0 0 0 0); }
+  100% { opacity: 0; transform: translateY(10px) scale(0.99); clip-path: inset(3% 0 4% 0); }
+}
+
+@keyframes modal-field-in {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+#project-modal.is-open { animation: modal-backdrop-in 260ms ease-out both; }
+#project-modal.is-closing { animation: modal-backdrop-out 200ms ease-in both; }
+
+#project-modal.is-open #modal-panel { animation: modal-panel-in 460ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+#project-modal.is-closing #modal-panel { animation: modal-panel-out 180ms ease-in both; }
+
+#project-modal.is-open [data-dossier-field],
+#project-modal.is-open #modal-tech {
+  animation: modal-field-in 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+#project-modal.is-open [data-dossier-field]:nth-child(1) { animation-delay: 120ms; }
+#project-modal.is-open [data-dossier-field]:nth-child(2) { animation-delay: 170ms; }
+#project-modal.is-open [data-dossier-field]:nth-child(3) { animation-delay: 220ms; }
+#project-modal.is-open [data-dossier-field]:nth-child(4) { animation-delay: 270ms; }
+#project-modal.is-open [data-dossier-field]:nth-child(5) { animation-delay: 320ms; }
+#project-modal.is-open #modal-tech { animation-delay: 260ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  .world-tone.is-active { animation: none; }
+  .act-divider-line, .act-divider-core, .act-divider::before { transition: none; }
+  #project-modal.is-open,
+  #project-modal.is-closing,
+  #project-modal.is-open #modal-panel,
+  #project-modal.is-closing #modal-panel,
+  #project-modal.is-open [data-dossier-field],
+  #project-modal.is-open #modal-tech { animation: none; }
+}

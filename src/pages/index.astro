@@ -1,39 +1,52 @@
 ---
-/**
- * Placeholder page while the Final Fantasy-inspired UI is in design.
- * Content only: the visual design arrives once a prototype direction is chosen.
- */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import OpeningTitle from "../components/OpeningTitle.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import WorldStage from "../components/WorldStage.astro";
+import ActDivider from "../components/ActDivider.astro";
+import HeroSection from "../components/HeroSection.astro";
+import ArchiveSection from "../components/ArchiveSection.astro";
+import AboutSection from "../components/AboutSection.astro";
+import ContactSection from "../components/ContactSection.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 import { getProjectsFromEnv } from "../lib/github";
+import { archiveStats, buildChapters } from "../lib/chapters";
 
 // Build-time only: process.env is what hosts (Netlify, Vercel) inject.
 const archive = await getProjectsFromEnv(process.env);
+const chapters = buildChapters(archive.projects);
+const stats = archiveStats(archive.projects);
 ---
 
-<!doctype html>
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Johny A. Pedraza Romero</title>
-    <meta name="description" content="Portfolio of Johny A. Pedraza Romero, software developer." />
-  </head>
-  <body>
-    <main>
-      <h1>Johny A. Pedraza Romero</h1>
-      <p>Software developer. UI in design: waiting for a prototype direction.</p>
+<BaseLayout
+  title="Crystal Archive — Johny A. Pedraza Romero"
+  description="Portfolio and project archive of Johny A. Pedraza Romero, software developer: backend systems, developer tooling and software architecture."
+>
+  <!-- The living atmosphere behind the whole document (color script + ambient motes) -->
+  <WorldStage />
 
-      <h2>Project archive</h2>
-      <p>Source: {archive.source}{archive.note ? ` (${archive.note})` : ""}</p>
-      <ul>
-        {
-          archive.projects.map((project) => (
-            <li>
-              <a href={project.url}>{project.name}</a>
-              {project.description ? <span> — {project.description}</span> : null}
-            </li>
-          ))
-        }
-      </ul>
+  <div class="relative z-10 min-h-screen overflow-x-clip">
+    <!-- Subtle film grain overlay -->
+    <div aria-hidden="true" class="film-grain-layer pointer-events-none fixed inset-0 z-50 opacity-50"></div>
+
+    <OpeningTitle />
+
+    <SiteHeader />
+
+    <main id="top">
+      <HeroSection />
+      <ActDivider numeral="I" label="The Archive" />
+      <ArchiveSection archive={archive} chapters={chapters} stats={stats} />
+      <ActDivider numeral="II" label="The Creator" />
+      <AboutSection />
+      <ActDivider numeral="III" label="The Connection" />
+      <ContactSection />
     </main>
-  </body>
-</html>
+
+    <SiteFooter />
+  </div>
+
+  <script>
+    import "../scripts/main";
+  </script>
+</BaseLayout>

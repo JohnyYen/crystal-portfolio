@@ -1,0 +1,206 @@
+---
+import ChapterArt from "./ChapterArt.astro";
+---
+
+<section
+  id="about"
+  class="relative mx-auto max-w-6xl overflow-hidden border-b border-dark-outline-variant/50 px-gutter-md py-14 sm:px-gutter-lg sm:py-section lg:px-gutter-xl"
+>
+  <!-- Ambient aether backdrop connecting with the Crystal Realm -->
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute -top-24 right-0 h-[520px] w-[620px] bg-[radial-gradient(ellipse_60%_55%_at_65%_40%,rgba(143,216,236,0.08),transparent_72%)] blur-2xl"
+  >
+  </div>
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute bottom-0 left-0 h-[360px] w-[480px] bg-[radial-gradient(ellipse_60%_55%_at_30%_70%,rgba(201,169,97,0.05),transparent_72%)] blur-2xl"
+  >
+  </div>
+
+  <header class="relative z-10 mb-10 sm:mb-14">
+    <div class="mb-gutter-sm flex flex-wrap items-center gap-3">
+      <span class="font-display text-title-lg text-dark-primary">II · ABOUT</span>
+      <span class="h-px w-8 bg-dark-outline" aria-hidden="true"></span>
+      <span class="font-label text-label-sm uppercase tracking-widest text-dark-secondary">
+        Dossier · Subject 001
+      </span>
+    </div>
+    <div class="title-mask">
+      <h2 class="chapter-title font-display text-display-md-mobile uppercase tracking-wider text-dark-on-surface sm:text-display-md">
+        The Creator
+      </h2>
+    </div>
+    <div aria-hidden="true" class="chapter-flare dossier-gold-draw ff-flare-line mb-gutter-md mt-gutter-sm w-56"></div>
+    <p class="max-w-2xl font-body text-body-md text-dark-on-surface-variant sm:text-body-lg">
+      An engineer focused on building systems with intention.
+    </p>
+  </header>
+
+  <div class="relative z-10 mb-12 grid items-start gap-10 sm:mb-16 lg:grid-cols-12 lg:gap-12">
+    <!-- Introduction and engineering philosophy -->
+    <div class="space-y-10 lg:col-span-7 lg:space-y-12">
+      <div class="space-y-5">
+        <div>
+          <h3 class="mb-1.5 font-display text-headline-lg tracking-wide text-dark-on-surface">Johny A. Pedraza Romero</h3>
+          <p class="font-label text-label-md uppercase tracking-widest text-dark-primary">Backend-focused Software Engineer</p>
+        </div>
+
+        <div class="max-w-prose space-y-4">
+          <p class="text-pretty font-body text-body-lg leading-relaxed text-dark-on-surface">
+            I build backend systems, thoughtful APIs and developer tools with an emphasis on clarity, maintainability and
+            sound software architecture.
+          </p>
+          <p class="text-pretty font-body text-body-md leading-relaxed text-dark-on-surface-variant">
+            My work spans enterprise software, Python applications and TypeScript tooling. Alongside professional
+            practice, I study Informatics Engineering and participate in university teaching and research.
+          </p>
+        </div>
+      </div>
+
+      <blockquote class="relative space-y-4 border-l border-dark-primary/60 py-2 pl-6">
+        <div class="flex items-center gap-2.5">
+          <span aria-hidden="true" class="text-label-sm text-dark-secondary">◆</span>
+          <span class="font-label text-label-sm uppercase tracking-widest text-dark-primary">Engineering Philosophy</span>
+        </div>
+        <p class="font-display text-headline-lg leading-snug tracking-wide text-dark-on-surface">
+          BUILD WITH INTENTION.<br />DESIGN FOR LONGEVITY.
+        </p>
+        <div aria-hidden="true" class="dossier-gold-draw h-px w-24 bg-gradient-to-r from-dark-primary via-dark-secondary/60 to-transparent"></div>
+        <p class="max-w-xl text-pretty font-body text-body-md leading-relaxed text-dark-on-surface-variant">
+          I believe good software is not only about solving today's problems, but creating systems that remain
+          understandable, adaptable and reliable tomorrow.
+        </p>
+      </blockquote>
+    </div>
+
+    <!-- Portrait frame and profile dossier -->
+    <div class="space-y-6 lg:col-span-5">
+      <figure
+        class="dossier-portrait-reveal relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-sm border border-dark-outline/70 bg-dark-surface-container-low shadow-2xl sm:max-w-md lg:max-w-none"
+      >
+        <ChapterArt
+          index={0}
+          tint="rgba(201,169,97,0.18)"
+          class="pointer-events-none absolute inset-0 h-full w-full opacity-20 mix-blend-luminosity"
+        />
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-gradient-to-t from-dark-surface via-dark-surface/65 to-dark-surface/85"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-dark-secondary/15 to-transparent"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-dark-primary/10 to-transparent"></div>
+
+        <span aria-hidden="true" class="pointer-events-none absolute left-0 top-0 z-20 h-4 w-4 border-l border-t border-dark-primary"></span>
+        <span aria-hidden="true" class="pointer-events-none absolute right-0 top-0 z-20 h-4 w-4 border-r border-t border-dark-primary"></span>
+        <span aria-hidden="true" class="pointer-events-none absolute bottom-0 left-0 z-20 h-4 w-4 border-b border-l border-dark-primary"></span>
+        <span aria-hidden="true" class="pointer-events-none absolute bottom-0 right-0 z-20 h-4 w-4 border-b border-r border-dark-primary"></span>
+        <div aria-hidden="true" class="pointer-events-none absolute inset-3 z-10 rounded-sm border border-dark-primary/15"></div>
+
+        <div class="relative z-10 flex h-full w-full flex-col items-center justify-between p-6 text-center">
+          <div class="flex w-full items-center justify-between">
+            <span class="font-label text-label-sm uppercase tracking-widest text-dark-primary">Subject 001</span>
+            <span class="font-label text-label-sm uppercase tracking-widest text-dark-secondary">◆</span>
+          </div>
+
+          <div class="my-auto flex flex-col items-center gap-4">
+            <svg viewBox="0 0 120 140" class="h-32 w-28 text-dark-outline/70" aria-hidden="true">
+              <circle cx="60" cy="48" r="20" fill="none" stroke="rgba(143,216,236,0.35)" stroke-width="1"></circle>
+              <path d="M24 124 C24 94 96 94 96 124" fill="none" stroke="rgba(201,169,97,0.35)" stroke-width="1"></path>
+              <polygon points="60,8 108,70 60,132 12,70" fill="none" stroke="rgba(201,169,97,0.22)" stroke-width="0.8" stroke-dasharray="4 4"></polygon>
+            </svg>
+            <div class="space-y-1">
+              <p class="font-label text-label-sm uppercase tracking-widest text-dark-on-surface/80">Portrait · Reserved Frame</p>
+              <p class="font-body text-body-md text-dark-on-surface-variant/80">Editorial photograph to be placed here</p>
+            </div>
+          </div>
+
+          <figcaption class="flex w-full items-center justify-between border-t border-dark-outline-variant/40 pt-3">
+            <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">Johny A. Pedraza</span>
+            <span class="font-label text-label-sm text-dark-primary">ARCHIVAL PLATE</span>
+          </figcaption>
+        </div>
+      </figure>
+
+      <article
+        class="glass-sheen relative overflow-hidden rounded-sm border border-dark-outline/60 bg-dark-surface-container/75 p-gutter-lg backdrop-blur-md"
+      >
+        <span aria-hidden="true" class="pointer-events-none absolute left-0 top-0 h-2.5 w-2.5 border-l border-t border-dark-primary"></span>
+        <span aria-hidden="true" class="pointer-events-none absolute right-0 top-0 h-2.5 w-2.5 border-r border-t border-dark-primary"></span>
+        <span aria-hidden="true" class="pointer-events-none absolute bottom-0 left-0 h-2.5 w-2.5 border-b border-l border-dark-primary"></span>
+        <span aria-hidden="true" class="pointer-events-none absolute bottom-0 right-0 h-2.5 w-2.5 border-b border-r border-dark-primary"></span>
+
+        <header class="mb-gutter-md flex items-center justify-between border-b border-dark-outline-variant pb-gutter-sm">
+          <span class="font-label text-label-sm uppercase tracking-widest text-dark-primary">Profile Dossier</span>
+          <span class="font-label text-label-sm text-dark-secondary">SUBJECT 001</span>
+        </header>
+
+        <dl class="space-y-3.5">
+          <div class="border-b border-dark-outline-variant/40 pb-2.5">
+            <dt class="mb-0.5 font-label text-label-sm uppercase tracking-wider text-dark-on-surface-variant">Role</dt>
+            <dd class="font-title text-title-md text-dark-on-surface">Backend-focused Software Engineer</dd>
+          </div>
+          <div class="border-b border-dark-outline-variant/40 pb-2.5">
+            <dt class="mb-0.5 font-label text-label-sm uppercase tracking-wider text-dark-on-surface-variant">Focus</dt>
+            <dd class="font-body text-body-md text-dark-on-surface">Backend Systems · API Design · Software Architecture</dd>
+          </div>
+          <div class="border-b border-dark-outline-variant/40 pb-2.5">
+            <dt class="mb-0.5 font-label text-label-sm uppercase tracking-wider text-dark-on-surface-variant">Academic</dt>
+            <dd class="font-body text-body-md text-dark-on-surface">Informatics Engineering · Teaching &amp; Research</dd>
+          </div>
+          <div>
+            <dt class="mb-0.5 font-label text-label-sm uppercase tracking-wider text-dark-on-surface-variant">Current Interests</dt>
+            <dd class="font-body text-body-md text-dark-on-surface">Developer Tooling · AI-assisted Engineering · System Design</dd>
+          </div>
+        </dl>
+      </article>
+    </div>
+  </div>
+
+  <!-- Three engineering dimensions -->
+  <div class="relative z-10 border-t border-dark-outline-variant/50 pt-8">
+    <div class="mb-6 flex items-center justify-between">
+      <span class="font-label text-label-sm uppercase tracking-widest text-dark-primary">◆ Core Disciplines</span>
+      <span class="font-label text-label-sm text-dark-on-surface-variant">03 DIMENSIONS</span>
+    </div>
+
+    <div class="grid gap-4 sm:gap-6 md:grid-cols-3">
+      <article class="dimension-card relative overflow-hidden rounded-sm border border-dark-outline/50 bg-dark-surface-container/55 p-6">
+        <div aria-hidden="true" class="dimension-accent absolute left-0 top-0 h-px w-12 bg-dark-primary opacity-60"></div>
+        <div class="mb-4 flex items-center justify-between">
+          <span class="font-label text-label-sm uppercase tracking-widest text-dark-primary">01</span>
+          <svg viewBox="0 0 24 24" class="h-5 w-5 text-dark-secondary" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="5" rx="0.5"></rect>
+            <rect x="4" y="10" width="16" height="5" rx="0.5"></rect>
+            <rect x="4" y="16" width="16" height="4" rx="0.5"></rect>
+          </svg>
+        </div>
+        <h4 class="mb-2 font-headline text-title-lg text-dark-on-surface">Backend Engineering</h4>
+        <p class="font-body text-body-md leading-relaxed text-dark-on-surface-variant">APIs, databases and enterprise systems.</p>
+      </article>
+
+      <article class="dimension-card relative overflow-hidden rounded-sm border border-dark-outline/50 bg-dark-surface-container/55 p-6">
+        <div aria-hidden="true" class="dimension-accent absolute left-0 top-0 h-px w-12 bg-dark-primary opacity-60"></div>
+        <div class="mb-4 flex items-center justify-between">
+          <span class="font-label text-label-sm uppercase tracking-widest text-dark-primary">02</span>
+          <svg viewBox="0 0 24 24" class="h-5 w-5 text-dark-secondary" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <polygon points="12,3 21,12 12,21 3,12"></polygon>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </div>
+        <h4 class="mb-2 font-headline text-title-lg text-dark-on-surface">Software Architecture</h4>
+        <p class="font-body text-body-md leading-relaxed text-dark-on-surface-variant">System design, maintainability and engineering principles.</p>
+      </article>
+
+      <article class="dimension-card relative overflow-hidden rounded-sm border border-dark-outline/50 bg-dark-surface-container/55 p-6">
+        <div aria-hidden="true" class="dimension-accent absolute left-0 top-0 h-px w-12 bg-dark-primary opacity-60"></div>
+        <div class="mb-4 flex items-center justify-between">
+          <span class="font-label text-label-sm uppercase tracking-widest text-dark-primary">03</span>
+          <svg viewBox="0 0 24 24" class="h-5 w-5 text-dark-secondary" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <circle cx="12" cy="12" r="8"></circle>
+            <path d="M12 4v16M4 12h16"></path>
+          </svg>
+        </div>
+        <h4 class="mb-2 font-headline text-title-lg text-dark-on-surface">Research &amp; Teaching</h4>
+        <p class="font-body text-body-md leading-relaxed text-dark-on-surface-variant">Programming education, experimentation and knowledge sharing.</p>
+      </article>
+    </div>
+  </div>
+</section>

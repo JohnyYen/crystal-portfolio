@@ -1,0 +1,24 @@
+---
+interface Props {
+  numeral: string;
+  label: string;
+}
+
+const { numeral, label } = Astro.props;
+---
+
+<div class="act-divider" aria-hidden="true">
+  <div class="relative mx-auto flex max-w-6xl items-center gap-4 px-gutter-md sm:gap-6 sm:px-gutter-lg lg:px-gutter-xl">
+    <span
+      class="act-divider-line act-divider-line-a h-px flex-1 bg-gradient-to-r from-transparent to-dark-outline/70"
+    ></span>
+    <span class="act-divider-core flex items-center gap-3">
+      <span class="font-display text-title-md text-dark-primary/90">{numeral}</span>
+      <span class="text-label-sm text-dark-secondary/80">◆</span>
+      <span class="font-label text-label-sm uppercase tracking-widest text-dark-on-surface-variant">{label}</span>
+    </span>
+    <span
+      class="act-divider-line act-divider-line-b h-px flex-1 bg-gradient-to-l from-transparent to-dark-outline/70"
+    ></span>
+  </div>
+</div>

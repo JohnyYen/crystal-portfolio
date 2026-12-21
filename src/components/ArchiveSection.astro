@@ -1,0 +1,198 @@
+---
+import type { Archive } from "../lib/types";
+import type { ArchiveStats, Chapter } from "../lib/chapters";
+import { pad2 } from "../lib/chapters";
+import RealmCarousel from "./RealmCarousel.astro";
+import ProjectDossierModal from "./ProjectDossierModal.astro";
+
+interface Props {
+  archive: Archive;
+  chapters: Chapter[];
+  stats: ArchiveStats;
+}
+
+const { archive, chapters, stats } = Astro.props;
+const serialized = JSON.stringify(chapters).replace(/</g, "\\u003c");
+---
+
+<section
+  id="archive"
+  class="mx-auto max-w-6xl space-y-12 border-b border-dark-outline-variant/50 px-gutter-md py-14 sm:space-y-16 sm:px-gutter-lg sm:py-section lg:space-y-20 lg:px-gutter-xl"
+>
+  <header class="grid items-end gap-gutter-lg border-b border-dark-outline-variant/60 pb-gutter-xl md:grid-cols-12">
+    <div class="md:col-span-8">
+      <div class="mb-gutter-sm flex items-center gap-3">
+        <span class="font-display text-title-lg text-dark-primary">I</span>
+        <span class="h-px w-8 bg-dark-outline" aria-hidden="true"></span>
+        <span class="font-label text-label-sm uppercase tracking-widest text-dark-secondary">
+          Chapter I · Curated Works
+        </span>
+      </div>
+      <div class="title-mask">
+        <h2 class="chapter-title font-display text-display-md-mobile uppercase tracking-wider text-dark-on-surface sm:text-display-md">
+          The Archive
+        </h2>
+      </div>
+      <div aria-hidden="true" class="chapter-flare ff-flare-line mb-gutter-md mt-gutter-sm w-48"></div>
+      <p class="max-w-2xl text-pretty font-body text-body-md text-dark-on-surface-variant sm:text-body-lg">
+        A curated compendium of software architecture, developer tooling, and algorithmic pedagogy—crafted with
+        deterministic rigor and quiet ceremonial restraint.
+      </p>
+    </div>
+
+    <div class="flex justify-end md:col-span-4">
+      <aside
+        class="glass-sheen relative w-full overflow-hidden rounded-sm border border-dark-outline/60 bg-dark-surface-container/75 px-gutter-md py-gutter-md backdrop-blur-md sm:px-gutter-lg"
+      >
+        <span aria-hidden="true" class="pointer-events-none absolute left-0 top-0 h-2 w-2 border-l border-t border-dark-primary"></span>
+        <span aria-hidden="true" class="pointer-events-none absolute right-0 top-0 h-2 w-2 border-r border-t border-dark-primary"></span>
+        <span aria-hidden="true" class="pointer-events-none absolute bottom-0 left-0 h-2 w-2 border-b border-l border-dark-primary"></span>
+        <span aria-hidden="true" class="pointer-events-none absolute bottom-0 right-0 h-2 w-2 border-b border-r border-dark-primary"></span>
+
+        <div class="flex items-center justify-between gap-3 sm:gap-4">
+          <div>
+            <span class="block font-label text-label-sm uppercase text-dark-on-surface-variant">Works</span>
+            <span class="font-label text-label-lg tabular-nums text-dark-on-surface">{stats.works}</span>
+          </div>
+          <div class="h-7 w-px bg-dark-outline-variant"></div>
+          <div>
+            <span class="block font-label text-label-sm uppercase text-dark-on-surface-variant">Disciplines</span>
+            <span class="font-label text-label-lg tabular-nums text-dark-secondary">{pad2(stats.disciplines)}</span>
+          </div>
+          <div class="h-7 w-px bg-dark-outline-variant"></div>
+          <div>
+            <span class="block font-label text-label-sm uppercase text-dark-on-surface-variant">Stars</span>
+            <span class="font-label text-label-lg tabular-nums text-dark-primary">{stats.stars}</span>
+          </div>
+        </div>
+
+        <p class="mt-gutter-md border-t border-dark-outline-variant/40 pt-gutter-sm font-label text-label-sm uppercase tracking-wider text-dark-on-surface-variant">
+          ◆ {archive.source === "github" ? "Source · GitHub Archive" : "Source · Local Archive"}
+        </p>
+        {archive.note && <p class="mt-1 font-label text-label-sm text-dark-on-surface-variant/60">{archive.note}</p>}
+      </aside>
+    </div>
+  </header>
+
+  <!-- Sticky scroll scene on capable viewports: the realm shifts as you scroll -->
+  <div id="archive-scene" class="archive-scene relative">
+    <div id="archive-scene-inner" class="archive-scene-inner">
+      <RealmCarousel chapters={chapters} />
+    </div>
+  </div>
+
+  <ProjectDossierModal />
+
+  <script type="application/json" id="realm-data" is:inline set:html={serialized} />
+
+  <!-- Chapter index: the whole archive at a glance, kept in sync with the realm -->
+  <nav id="chapter-index" aria-labelledby="chapter-index-title" class="border-t border-dark-outline-variant/50 pt-gutter-lg">
+    <div class="mb-gutter-sm flex items-baseline justify-between">
+      <h3 id="chapter-index-title" class="font-label text-label-sm uppercase tracking-widest text-dark-primary">
+        ◆ Chapter Index
+      </h3>
+      <span class="font-label text-label-sm uppercase tabular-nums text-dark-on-surface-variant">
+        {pad2(chapters.length)} records
+      </span>
+    </div>
+
+    <div
+      aria-hidden="true"
+      class="hidden items-center gap-3 border-b border-dark-outline-variant/50 py-2 font-label text-label-sm uppercase tracking-widest text-dark-on-surface-variant/60 md:flex"
+    >
+      <span class="w-7 shrink-0">No.</span>
+      <span class="min-w-0 flex-1">Title</span>
+      <span class="w-44 shrink-0">Field</span>
+      <span class="w-40 shrink-0 text-right">Signal</span>
+      <span class="w-8 shrink-0"></span>
+    </div>
+
+    <ol class="list-none">
+      {
+        chapters.map((chapter, index) => (
+          <li
+            data-index-row={index}
+            aria-current={index === 0 ? "true" : "false"}
+            class="chapter-index-row group flex items-center gap-3 border-b border-dark-outline-variant/40 transition-colors duration-150 hover:bg-dark-surface-container/60"
+          >
+            <a href="#carousel-track" data-index-goto={index} class="flex min-w-0 flex-1 items-center gap-3 py-3">
+              <span class="w-7 shrink-0 font-label text-label-sm tabular-nums text-dark-outline transition-colors duration-150 group-hover:text-dark-primary">
+                {pad2(index + 1)}
+              </span>
+              <span class="min-w-0 flex-1">
+                <span class="block truncate font-title text-title-md text-dark-on-surface">{chapter.name}</span>
+                <span class="mt-0.5 block truncate font-label text-label-sm uppercase text-dark-on-surface-variant md:hidden">
+                  {chapter.category}
+                </span>
+              </span>
+              <span class="hidden w-44 shrink-0 truncate font-label text-label-sm uppercase text-dark-on-surface-variant md:block">
+                {chapter.category}
+              </span>
+              <span class="hidden w-40 shrink-0 text-right font-label text-label-sm tabular-nums text-dark-on-surface-variant/80 sm:block">
+                ★ {chapter.stars} · {chapter.pushedAt ? chapter.pushedAt.slice(0, 10) : "—"}
+              </span>
+            </a>
+            <button
+              type="button"
+              data-open-modal={index}
+              aria-label={`Open dossier for ${chapter.name}`}
+              class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-dark-outline-variant/60 font-label text-label-sm text-dark-on-surface-variant transition-colors duration-100 hover:border-dark-primary hover:text-dark-primary"
+            >
+              →
+            </button>
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+
+  <footer class="flex flex-wrap items-center justify-between gap-4 border-t border-dark-outline-variant/50 pt-gutter-xl">
+    <div class="flex items-center gap-4">
+      <span aria-hidden="true" class="text-label-sm text-dark-primary">◆</span>
+      <p class="font-body text-body-md italic text-dark-on-surface-variant">
+        “Every artifact is maintained as a self-contained record—documented, deterministic, and built to endure.”
+      </p>
+    </div>
+    <a
+      href="#about"
+      class="inline-flex items-center gap-2 font-label text-label-md uppercase text-dark-primary transition-colors duration-100 ease-cursor-snap hover:text-dark-secondary"
+    >
+      <span>Next Chapter · II · About</span>
+      <span aria-hidden="true">↓</span>
+    </a>
+  </footer>
+</section>
+
+<style>
+  /* Scroll-driven archive scene, enabled from main.ts only when the
+     viewport has room and motion is allowed. Without JS (or on phones)
+     the archive keeps its natural height. */
+  .archive-scene.is-scroll-scene {
+    height: 320vh;
+  }
+
+  .archive-scene.is-scroll-scene .archive-scene-inner {
+    position: sticky;
+    top: 4rem;
+    display: flex;
+    min-height: calc(100vh - 4rem);
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 2rem;
+  }
+
+  /* Keep the whole realm inside the pinned viewport, whatever its height. */
+  .archive-scene.is-scroll-scene :global(#carousel-track) {
+    height: clamp(440px, calc(100vh - 320px), 680px);
+  }
+
+  /* The active chapter reads as one row in a ledger, not as a card. */
+  .chapter-index-row[aria-current="true"] {
+    background-color: rgb(20 24 40 / 0.6);
+    box-shadow: inset 2px 0 0 var(--color-dark-primary);
+  }
+
+  .chapter-index-row[aria-current="true"] a > span:first-child {
+    color: var(--color-dark-primary);
+  }
+</style>

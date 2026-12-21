@@ -1,0 +1,123 @@
+---
+/**
+ * Project-specific environmental signature drawn over the realm stage.
+ * Variants cycle through the design's five territories.
+ */
+interface Props {
+  index: number;
+  active: boolean;
+}
+
+const { index, active } = Astro.props;
+const variant = index % 5;
+const territory = `ch${index + 1}`;
+const state = active ? "true" : "false";
+---
+
+{
+  variant === 0 && (
+    <div
+      data-for={territory}
+      data-active={state}
+      class="territory-sig absolute inset-0 bg-[radial-gradient(ellipse_35%_70%_at_55%_25%,rgba(143,216,236,0.12),transparent_70%)]"
+    />
+  )
+}
+
+{
+  variant === 1 && (
+    <svg
+      data-for={territory}
+      data-active={state}
+      viewBox="0 0 600 400"
+      class="territory-sig absolute right-6 top-8 h-[180px] w-[260px] text-dark-secondary/25 sm:right-12 sm:h-[240px] sm:w-[360px]"
+    >
+      <g transform="translate(300 200)" fill="none" stroke="currentColor" stroke-width="0.8">
+        <circle
+          r="115"
+          stroke-dasharray="6 8"
+          style="transform-box: fill-box; transform-origin: center; animation: astrolabe-spin 42s linear infinite;"
+        />
+        <polygon
+          points="0,-90 78,45 -78,45"
+          style="transform-box: fill-box; transform-origin: center; animation: astrolabe-spin 58s linear infinite reverse;"
+        />
+      </g>
+    </svg>
+  )
+}
+
+{
+  variant === 2 && (
+    <svg
+      data-for={territory}
+      data-active={state}
+      viewBox="0 0 500 350"
+      class="territory-sig absolute right-6 top-10 h-[170px] w-[260px] text-dark-primary/25 sm:right-14 sm:h-[220px] sm:w-[340px]"
+    >
+      <g transform="translate(250 175)" fill="none" stroke="currentColor" stroke-width="1">
+        <circle
+          r="96"
+          stroke-dasharray="14 6"
+          style="transform-box: fill-box; transform-origin: center; animation: astrolabe-spin 48s linear infinite;"
+        />
+        <circle
+          r="62"
+          stroke-dasharray="4 6"
+          style="transform-box: fill-box; transform-origin: center; animation: astrolabe-spin 34s linear infinite reverse;"
+        />
+      </g>
+    </svg>
+  )
+}
+
+{
+  variant === 3 && (
+    <div data-for={territory} data-active={state} class="territory-sig absolute inset-0 overflow-hidden">
+      <div class="ocr-scan-beam absolute inset-x-0 top-1/3 h-24 bg-gradient-to-b from-transparent via-dark-secondary/15 to-transparent" />
+    </div>
+  )
+}
+
+{
+  variant === 4 && (
+    <div
+      data-for={territory}
+      data-active={state}
+      class="territory-sig absolute inset-0 bg-[radial-gradient(ellipse_45%_55%_at_65%_35%,rgba(116,184,212,0.14),transparent_72%)]"
+    />
+  )
+}
+
+<style>
+  .territory-sig {
+    opacity: 0;
+    transition: opacity 680ms ease;
+  }
+
+  .territory-sig[data-active="true"] {
+    opacity: 1;
+  }
+
+  @keyframes ocr-scan-sweep {
+    0%,
+    100% {
+      transform: translateY(-30%);
+      opacity: 0.12;
+    }
+    50% {
+      transform: translateY(45%);
+      opacity: 0.38;
+    }
+  }
+
+  .ocr-scan-beam {
+    animation: ocr-scan-sweep 7.5s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ocr-scan-beam {
+      animation: none;
+    }
+  }
+</style>

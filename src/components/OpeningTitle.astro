@@ -1,0 +1,283 @@
+---
+/**
+ * The opening-title ceremony: a brief film-title card that stages the hero.
+ *
+ * It is armed before first paint by an inline script in BaseLayout (first
+ * visit of the session, motion allowed, page at the top) and dismissed by
+ * src/scripts/main.ts. It never intercepts pointer input, is skippable on
+ * click or keypress, and without JS its own CSS animation ends with the
+ * overlay hidden.
+ */
+---
+
+<div id="opening-title" aria-hidden="true">
+  <div class="opening-veil"></div>
+
+  <div class="opening-composition">
+    <div class="opening-crystal">
+      <svg viewBox="0 0 64 80" class="opening-crystal-svg">
+        <polygon class="opening-facet opening-facet-a" points="32,4 52,32 32,76 12,32"></polygon>
+        <polygon class="opening-facet opening-facet-b" points="32,12 43,32 32,64 21,32"></polygon>
+        <line class="opening-facet opening-facet-c" x1="32" y1="4" x2="32" y2="76"></line>
+      </svg>
+      <p class="opening-pass">
+        <span>aether</span>
+        <span>sigils</span>
+        <span>archive</span>
+      </p>
+    </div>
+
+    <div class="opening-mask">
+      <p class="opening-line opening-line-title">Crystal Archive</p>
+    </div>
+
+    <div class="opening-flare" aria-hidden="true"></div>
+
+    <div class="opening-mask">
+      <p class="opening-line opening-line-name">Johny A. Pedraza Romero</p>
+    </div>
+
+    <p class="opening-kicker">◆ Software Developer &amp; Systems Craftsman ◆</p>
+  </div>
+
+  <p class="opening-hint">click or press any key to skip</p>
+</div>
+
+<style>
+  #opening-title {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    display: none;
+    place-items: center;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  :global(html.opening-armed) #opening-title {
+    display: grid;
+    animation: opening-frame 2250ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes opening-frame {
+    0% { opacity: 0; }
+    7% { opacity: 1; }
+    78% { opacity: 1; }
+    100% { opacity: 0; visibility: hidden; }
+  }
+
+  .opening-veil {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 42%, rgba(20, 24, 40, 0.92), rgba(11, 13, 22, 0.985) 78%),
+      linear-gradient(180deg, rgba(11, 13, 22, 0.98), rgba(9, 11, 19, 0.96));
+  }
+
+  .opening-veil::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 42% at 50% 46%, rgba(143, 216, 236, 0.08), transparent 70%);
+    animation: opening-breath 2250ms ease-in-out both;
+  }
+
+  @keyframes opening-breath {
+    0% { opacity: 0.2; transform: scale(1); }
+    55% { opacity: 0.9; transform: scale(1.06); }
+    100% { opacity: 0.3; transform: scale(1.1); }
+  }
+
+  .opening-composition {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: min(92vw, 56rem);
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+    text-align: center;
+    padding-inline: 1rem;
+  }
+
+  /* ── Crystal assembly + render-pass labels ── */
+  .opening-crystal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.55rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .opening-crystal-svg {
+    height: 4.5rem;
+    width: 3.6rem;
+    overflow: visible;
+  }
+
+  .opening-facet {
+    transform-box: fill-box;
+    transform-origin: center;
+    opacity: 0;
+  }
+
+  .opening-facet-a {
+    fill: rgba(143, 216, 236, 0.16);
+    stroke: rgba(143, 216, 236, 0.7);
+    stroke-width: 1.1;
+    animation: opening-facet-in 620ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both;
+  }
+
+  .opening-facet-b {
+    fill: rgba(201, 169, 97, 0.14);
+    stroke: rgba(201, 169, 97, 0.62);
+    stroke-width: 0.9;
+    animation: opening-facet-in 620ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both;
+  }
+
+  .opening-facet-c {
+    stroke: rgba(232, 229, 238, 0.5);
+    stroke-width: 0.8;
+    animation: opening-facet-in 620ms cubic-bezier(0.16, 1, 0.3, 1) 400ms both;
+  }
+
+  @keyframes opening-facet-in {
+    0% { opacity: 0; transform: scale(0.55) translateY(5px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .opening-pass {
+    position: relative;
+    height: 1rem;
+    width: 7rem;
+    font-family: var(--font-label);
+    font-size: 0.6875rem;
+    letter-spacing: 0.32em;
+    text-transform: lowercase;
+    color: var(--color-dark-secondary);
+  }
+
+  .opening-pass span {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    animation: opening-pass-label 1050ms linear 120ms both;
+  }
+
+  .opening-pass span:nth-child(2) { animation-delay: 470ms; }
+  .opening-pass span:nth-child(3) { animation-delay: 820ms; }
+
+  @keyframes opening-pass-label {
+    0% { opacity: 0; }
+    8% { opacity: 0.9; }
+    26% { opacity: 0.9; }
+    34% { opacity: 0; }
+    100% { opacity: 0; }
+  }
+
+  /* ── Masked title lines ── */
+  .opening-mask {
+    overflow: hidden;
+    padding-block: 0.08em;
+    margin-block: -0.08em;
+    max-width: 100%;
+  }
+
+  .opening-line {
+    transform: translate3d(0, 118%, 0);
+    animation: opening-line-rise 760ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .opening-line-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 7vw, 4.25rem);
+    line-height: 1.05;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-dark-on-surface);
+    text-shadow: 0 0 28px rgba(143, 216, 236, 0.22);
+    animation-delay: 380ms;
+  }
+
+  .opening-line-name {
+    font-family: var(--font-title);
+    font-size: clamp(0.85rem, 2.6vw, 1.25rem);
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--color-dark-primary);
+    animation-delay: 780ms;
+  }
+
+  @keyframes opening-line-rise {
+    0% { transform: translate3d(0, 118%, 0); }
+    100% { transform: translate3d(0, 0, 0); }
+  }
+
+  .opening-flare {
+    height: 1px;
+    width: min(70vw, 26rem);
+    background: linear-gradient(90deg, transparent, rgba(143, 216, 236, 0.9) 45%, rgba(201, 169, 97, 0.75) 60%, transparent);
+    box-shadow: 0 0 14px rgba(143, 216, 236, 0.5);
+    transform: scaleX(0.12);
+    opacity: 0;
+    animation: opening-flare 720ms cubic-bezier(0.16, 1, 0.3, 1) 660ms both;
+  }
+
+  @keyframes opening-flare {
+    0% { transform: scaleX(0.12); opacity: 0.3; }
+    55% { opacity: 1; }
+    100% { transform: scaleX(1); opacity: 0.85; }
+  }
+
+  .opening-kicker {
+    margin-top: 0.4rem;
+    font-family: var(--font-label);
+    font-size: 0.625rem;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--color-dark-on-surface-variant);
+    opacity: 0;
+    animation: opening-kicker 520ms ease-out 1080ms both;
+  }
+
+  @keyframes opening-kicker {
+    0% { opacity: 0; transform: translateY(4px); }
+    100% { opacity: 0.85; transform: translateY(0); }
+  }
+
+  .opening-hint {
+    position: absolute;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-label);
+    font-size: 0.625rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--color-dark-on-surface-variant);
+    opacity: 0;
+    animation: opening-hint 600ms ease-out 900ms both;
+    white-space: nowrap;
+  }
+
+  @keyframes opening-hint {
+    0% { opacity: 0; }
+    100% { opacity: 0.45; }
+  }
+
+  /* Skip: JS cancels the ceremony timeline and fades what is on screen. */
+  #opening-title.is-skipping,
+  #opening-title.is-skipping * {
+    animation: none !important;
+  }
+
+  @media (max-width: 639px) {
+    .opening-composition { gap: 0.75rem; }
+    .opening-crystal-svg { height: 3.4rem; width: 2.7rem; }
+    .opening-line-name { letter-spacing: 0.2em; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html.opening-armed) #opening-title { display: none; }
+  }
+</style>

@@ -1,0 +1,57 @@
+---
+import "@fontsource/cinzel/latin-500.css";
+import "@fontsource/cinzel/latin-600.css";
+import "@fontsource/cinzel/latin-700.css";
+import "@fontsource/inter/latin-400.css";
+import "@fontsource/inter/latin-500.css";
+import "@fontsource/inter/latin-600.css";
+import "@fontsource/jetbrains-mono/latin-400.css";
+import "@fontsource/jetbrains-mono/latin-500.css";
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = "Portfolio and project archive of Johny A. Pedraza Romero, software developer.",
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b0d16" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <script is:inline>
+      // Arm the opening-title ceremony before first paint: only on the first
+      // visit of the session, with motion allowed, and at the top of the page.
+      // The overlay never blocks input and auto-dismisses in CSS if JS fails.
+      (function () {
+        try {
+          var root = document.documentElement;
+          var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          if (reduce || window.location.hash || window.scrollY > 24) return;
+          try {
+            if (sessionStorage.getItem("crystal-archive:opening") === "1") return;
+            sessionStorage.setItem("crystal-archive:opening", "1");
+          } catch (storageError) {
+            // Private mode / storage disabled: still show the ceremony once.
+          }
+          root.classList.add("opening-armed");
+        } catch (error) {
+          // Never let the ceremony arm break the page.
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-dark-surface text-dark-on-surface antialiased">
+    <slot />
+  </body>
+</html>

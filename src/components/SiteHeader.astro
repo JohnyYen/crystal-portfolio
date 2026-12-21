@@ -1,0 +1,70 @@
+<header id="site-header" class="sticky top-0 z-40 border-b border-dark-outline-variant/70 bg-dark-surface/85 backdrop-blur-md">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-gutter-md sm:px-gutter-lg lg:px-gutter-xl">
+    <a
+      href="#top"
+      class="flex items-center gap-2 text-dark-primary transition-colors duration-100 ease-cursor-snap hover:text-dark-on-primary-container sm:gap-3"
+    >
+      <span class="text-label-md" aria-hidden="true">◆</span>
+      <span class="font-headline text-label-md uppercase tracking-widest sm:text-title-md">Crystal Archive</span>
+    </a>
+    <nav aria-label="Primary sections">
+      <ul class="flex items-center gap-4 sm:gap-8">
+        <li>
+          <a href="#archive" aria-current="page">
+            I<span data-nav-label class="hidden sm:inline"> · The Archive</span>
+          </a>
+        </li>
+        <li>
+          <a href="#about">II<span data-nav-label class="hidden sm:inline"> · About</span></a>
+        </li>
+        <li>
+          <a href="#contact">III<span data-nav-label class="hidden sm:inline"> · Contact</span></a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  /* HUD behavior: the chrome steps aside while descending, returns on ascent. */
+  #site-header {
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #site-header.is-concealed {
+    transform: translateY(-100%);
+  }
+
+  #site-header:focus-within {
+    transform: none;
+  }
+
+  nav a {
+    font-family: var(--font-label);
+    font-size: var(--text-label-sm);
+    line-height: var(--text-label-sm--line-height);
+    letter-spacing: var(--text-label-sm--letter-spacing);
+    color: var(--color-dark-on-surface-variant);
+    transition: color 100ms ease-out;
+  }
+
+  nav a:hover {
+    color: var(--color-dark-on-surface);
+  }
+
+  nav a[aria-current="page"] {
+    color: var(--color-dark-primary);
+  }
+
+  nav a[aria-current="page"]:hover {
+    color: var(--color-dark-secondary);
+  }
+
+  @media (min-width: 640px) {
+    nav a {
+      font-size: var(--text-label-md);
+      line-height: var(--text-label-md--line-height);
+      letter-spacing: var(--text-label-md--letter-spacing);
+    }
+  }
+</style>

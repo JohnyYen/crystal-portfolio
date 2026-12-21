@@ -1,0 +1,178 @@
+---
+/**
+ * Procedural chapter artwork for the Crystal Realm.
+ *
+ * The approved mockup used remote AI-generated illustrations; this component
+ * keeps the same faceted-crystal language with self-contained SVG so the site
+ * ships no third-party images. Each variant is deterministic per chapter index.
+ */
+interface Props {
+  index: number;
+  tint: string;
+  class?: string;
+}
+
+const { index, tint, class: className = "" } = Astro.props;
+const variant = index % 5;
+const uid = `art-${index}`;
+---
+
+<svg
+  viewBox="0 0 800 1000"
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true"
+  class={className}
+>
+  <defs>
+    <radialGradient id={`${uid}-glow`} cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color={tint}></stop>
+      <stop offset="100%" stop-color="#090b13" stop-opacity="0"></stop>
+    </radialGradient>
+    <linearGradient id={`${uid}-facet`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="rgba(143,216,236,0.34)"></stop>
+      <stop offset="55%" stop-color="rgba(143,216,236,0.10)"></stop>
+      <stop offset="100%" stop-color="rgba(201,169,97,0.05)"></stop>
+    </linearGradient>
+    <linearGradient id={`${uid}-veil`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="52%" stop-color="#090b13" stop-opacity="0"></stop>
+      <stop offset="100%" stop-color="#0b0d16"></stop>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="1000" fill="#090b13"></rect>
+  <ellipse cx="400" cy="430" rx="360" ry="420" fill={`url(#${uid}-glow)`}></ellipse>
+
+  <!-- distant horizon -->
+  <g stroke="rgba(201,169,97,0.14)" stroke-width="1">
+    <line x1="0" y1="652" x2="800" y2="652"></line>
+    <line x1="0" y1="658" x2="800" y2="658" stroke-opacity="0.5"></line>
+  </g>
+
+  {
+    variant === 0 && (
+      <g>
+        <g stroke="rgba(143,216,236,0.22)" fill="none">
+          <circle cx="400" cy="420" r="230" stroke-dasharray="4 10" />
+          <circle cx="400" cy="420" r="305" stroke-opacity="0.35" />
+        </g>
+        <g transform="translate(400 430)">
+          <polygon
+            points="0,-215 122,-40 0,235 -122,-40"
+            fill={`url(#${uid}-facet)`}
+            stroke="rgba(143,216,236,0.6)"
+            stroke-width="1.2"
+          />
+          <polygon
+            points="0,-162 75,-30 0,162 -75,-30"
+            fill="rgba(201,169,97,0.10)"
+            stroke="rgba(201,169,97,0.5)"
+            stroke-width="0.9"
+          />
+          <line x1="0" y1="-215" x2="0" y2="235" stroke="rgba(232,229,238,0.4)" stroke-width="0.8" />
+          <line x1="-122" y1="-40" x2="122" y2="-40" stroke="rgba(232,229,238,0.2)" stroke-width="0.6" />
+        </g>
+      </g>
+    )
+  }
+
+  {
+    variant === 1 && (
+      <g transform="translate(400 420)">
+        <circle r="240" fill="none" stroke="rgba(143,216,236,0.2)" stroke-dasharray="6 12" />
+        <circle r="150" fill="none" stroke="rgba(201,169,97,0.22)" />
+        <polygon
+          points="0,-190 165,95 -165,95"
+          fill="none"
+          stroke="rgba(143,216,236,0.45)"
+          stroke-width="1.1"
+        />
+        <polygon
+          points="0,-120 104,60 -104,60"
+          fill="rgba(143,216,236,0.06)"
+          stroke="rgba(201,169,97,0.4)"
+          stroke-width="0.9"
+        />
+        <circle r="34" fill="rgba(143,216,236,0.12)" stroke="rgba(143,216,236,0.7)" stroke-width="1" />
+        <line x1="0" y1="-240" x2="0" y2="240" stroke="rgba(232,229,238,0.14)" stroke-width="0.6" />
+      </g>
+    )
+  }
+
+  {
+    variant === 2 && (
+      <g transform="translate(400 430)">
+        <g fill="none" stroke="rgba(201,169,97,0.35)">
+          <circle r="230" stroke-dasharray="14 6" stroke-width="1.2" />
+          <circle r="150" stroke-dasharray="4 8" stroke-width="0.9" />
+          <circle r="90" stroke-dasharray="2 6" stroke-width="0.7" />
+        </g>
+        <g stroke="rgba(143,216,236,0.28)" stroke-width="1">
+          <line x1="-260" y1="0" x2="260" y2="0" />
+          <line x1="0" y1="-260" x2="0" y2="260" />
+          <line x1="-184" y1="-184" x2="184" y2="184" />
+          <line x1="184" y1="-184" x2="-184" y2="184" />
+        </g>
+        <rect
+          x="-70"
+          y="-70"
+          width="140"
+          height="140"
+          transform="rotate(45)"
+          fill="rgba(201,169,97,0.08)"
+          stroke="rgba(201,169,97,0.55)"
+          stroke-width="1"
+        />
+      </g>
+    )
+  }
+
+  {
+    variant === 3 && (
+      <g>
+        <rect
+          x="150"
+          y="240"
+          width="500"
+          height="380"
+          fill="rgba(16,19,32,0.5)"
+          stroke="rgba(143,216,236,0.3)"
+          stroke-width="1"
+        />
+        <rect x="210" y="300" width="380" height="260" fill="none" stroke="rgba(201,169,97,0.3)" stroke-width="0.8" />
+        <g stroke="rgba(143,216,236,0.35)" stroke-width="0.8">
+          <line x1="210" y1="360" x2="590" y2="360" />
+          <line x1="210" y1="420" x2="590" y2="420" />
+          <line x1="210" y1="480" x2="590" y2="480" />
+        </g>
+        <rect x="150" y="415" width="500" height="34" fill="rgba(143,216,236,0.14)"></rect>
+        <circle cx="400" cy="240" r="58" fill="none" stroke="rgba(143,216,236,0.5)" stroke-dasharray="3 7" />
+        <polygon points="400,200 428,240 400,280 372,240" fill="rgba(201,169,97,0.12)" stroke="rgba(201,169,97,0.55)" stroke-width="0.9" />
+      </g>
+    )
+  }
+
+  {
+    variant === 4 && (
+      <g>
+        <g stroke="rgba(143,216,236,0.16)" fill="none">
+          <circle cx="250" cy="330" r="150" stroke-dasharray="3 9" />
+          <circle cx="560" cy="520" r="190" stroke-dasharray="5 12" />
+        </g>
+        <g fill="rgba(143,216,236,0.10)" stroke="rgba(143,216,236,0.5)" stroke-width="0.9">
+          <polygon points="300,290 340,340 300,420 260,340" />
+          <polygon points="520,430 570,500 520,600 470,500" />
+          <polygon points="420,560 450,600 420,660 390,600" />
+          <polygon points="620,300 640,330 620,370 600,330" />
+        </g>
+        <g stroke="rgba(201,169,97,0.35)" stroke-width="0.8">
+          <line x1="300" y1="420" x2="420" y2="560" />
+          <line x1="520" y1="600" x2="420" y2="660" />
+          <line x1="620" y1="370" x2="560" y2="520" />
+        </g>
+        <circle cx="420" cy="480" r="7" fill="rgba(201,169,97,0.7)"></circle>
+      </g>
+    )
+  }
+
+  <rect width="800" height="1000" fill={`url(#${uid}-veil)`}></rect>
+</svg>

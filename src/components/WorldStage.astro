@@ -1,0 +1,44 @@
+---
+// Color script per act: the atmosphere behind the page shifts as the
+// visitor travels from the hero ceremony to the archive, the creator
+// dossier and the contact channel. One dominant hue family per viewport.
+const tones = [
+  {
+    id: "hero",
+    // Cold crystal cyan on deep night.
+    gradient:
+      "radial-gradient(ellipse 80% 60% at 50% 16%, rgba(143,216,236,0.10), transparent 70%), radial-gradient(ellipse 55% 45% at 84% 74%, rgba(201,169,97,0.05), transparent 72%)",
+  },
+  {
+    id: "archive",
+    // Warm antique gold on graphite.
+    gradient:
+      "radial-gradient(ellipse 75% 58% at 50% 28%, rgba(201,169,97,0.10), transparent 72%), radial-gradient(ellipse 52% 45% at 16% 82%, rgba(143,216,236,0.05), transparent 70%)",
+  },
+  {
+    id: "about",
+    // Soft ivory hush.
+    gradient:
+      "radial-gradient(ellipse 68% 55% at 42% 32%, rgba(232,229,238,0.07), transparent 72%), radial-gradient(ellipse 48% 42% at 82% 76%, rgba(143,216,236,0.05), transparent 70%)",
+  },
+  {
+    id: "contact",
+    // Rose-gold warmth for the invitation.
+    gradient:
+      "radial-gradient(ellipse 70% 58% at 58% 38%, rgba(216,160,143,0.09), transparent 72%), radial-gradient(ellipse 48% 38% at 20% 72%, rgba(201,169,97,0.06), transparent 70%)",
+  },
+];
+---
+
+<div id="world-stage" aria-hidden="true" class="pointer-events-none fixed inset-0 z-0">
+  {
+    tones.map((tone, index) => (
+      <div
+        data-world-tone={tone.id}
+        class:list={["world-tone", { "is-active": index === 0 }]}
+        style={`background-image: ${tone.gradient}`}
+      />
+    ))
+  }
+  <canvas id="world-motes" class="absolute inset-0 h-full w-full"></canvas>
+</div>

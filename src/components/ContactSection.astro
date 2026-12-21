@@ -1,0 +1,77 @@
+---
+const email = "johny@pedrazaromero.dev";
+const githubUrl = "https://github.com/JohnyYen";
+---
+
+<section id="contact" class="relative mx-auto max-w-6xl overflow-hidden px-gutter-md py-14 sm:px-gutter-lg sm:py-section lg:px-gutter-xl">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_60%_at_75%_50%,rgba(143,216,236,0.06),transparent_72%)]"></div>
+
+  <div class="relative z-10 grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+    <div class="space-y-6 lg:col-span-7">
+      <div>
+        <div class="mb-gutter-xs flex flex-wrap items-center gap-3">
+          <span class="font-label text-label-sm uppercase tracking-widest text-dark-primary">Act III · Direct Channel</span>
+          <span class="h-px w-6 bg-dark-outline" aria-hidden="true"></span>
+          <span class="font-label text-label-sm uppercase tracking-widest text-dark-secondary">The Connection</span>
+        </div>
+        <div class="title-mask">
+          <h2 class="chapter-title font-display text-display-md-mobile uppercase tracking-wider text-dark-on-surface sm:text-display-md">
+            III · Contact
+          </h2>
+        </div>
+        <div aria-hidden="true" class="chapter-flare ff-flare-line mt-gutter-xs w-44"></div>
+      </div>
+
+      <p class="max-w-xl text-pretty font-body text-body-md leading-relaxed text-dark-on-surface/90 sm:text-body-lg">
+        Every system begins as a conversation. For backend architecture, developer tooling, academic research, or
+        archival correspondence, open a direct transmission.
+      </p>
+
+      <div class="pt-2">
+        <a
+          href={`mailto:${email}`}
+          class="inline-block break-all border-b border-dark-outline pb-2 font-display text-headline-md text-dark-primary transition-colors duration-100 ease-cursor-snap hover:border-dark-secondary hover:text-dark-secondary sm:text-display-md"
+        >
+          {email}
+        </a>
+      </div>
+    </div>
+
+    <aside
+      class="glass-sheen relative space-y-5 overflow-hidden rounded-sm border border-dark-outline/60 bg-dark-surface-container/65 p-gutter-lg backdrop-blur-md lg:col-span-5"
+    >
+      <span aria-hidden="true" class="pointer-events-none absolute left-0 top-0 h-2.5 w-2.5 border-l border-t border-dark-primary"></span>
+      <span aria-hidden="true" class="pointer-events-none absolute right-0 top-0 h-2.5 w-2.5 border-r border-t border-dark-primary"></span>
+      <span aria-hidden="true" class="pointer-events-none absolute bottom-0 left-0 h-2.5 w-2.5 border-b border-l border-dark-primary"></span>
+      <span aria-hidden="true" class="pointer-events-none absolute bottom-0 right-0 h-2.5 w-2.5 border-b border-r border-dark-primary"></span>
+
+      <header class="flex items-center justify-between border-b border-dark-outline-variant pb-gutter-sm">
+        <span class="font-label text-label-sm uppercase tracking-widest text-dark-primary">Signal Endpoints</span>
+        <span class="font-label text-label-sm text-dark-secondary">OPEN</span>
+      </header>
+
+      <div class="space-y-3">
+        <a
+          href={`mailto:${email}`}
+          class="group flex items-center justify-between gap-4 border-b border-dark-outline-variant/40 py-2 transition-colors hover:border-dark-primary/60"
+        >
+          <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">Electronic Mail</span>
+          <span class="text-right font-title text-title-md text-dark-on-surface transition-colors group-hover:text-dark-primary">
+            Send Transmission →
+          </span>
+        </a>
+        <a
+          href={githubUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group flex items-center justify-between gap-4 py-2"
+        >
+          <span class="font-label text-label-sm uppercase text-dark-on-surface-variant">Source Archive</span>
+          <span class="text-right font-title text-title-md text-dark-on-surface transition-colors group-hover:text-dark-secondary">
+            GitHub · JohnyYen ↗
+          </span>
+        </a>
+      </div>
+    </aside>
+  </div>
+</section>
